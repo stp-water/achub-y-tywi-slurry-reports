@@ -34,7 +34,7 @@ Open http://localhost:8080/ for the form and http://localhost:8080/admin/ for th
 
 | Need | How |
 |---|---|
-| Location required | Phone GPS (HTTPS or localhost only). If refused, the reporter taps the map to drop a pin. |
+| Location required | Phone GPS (HTTPS or localhost only). If refused, the reporter taps the map, or moves it (arrow keys work) and presses "Put pin at map centre". |
 | Second location | "Also mark where spreading is" adds an orange pin. |
 | Photos | Standard file input (camera or gallery). Shrunk to 1600 px JPEG on the phone, which also drops photo metadata. |
 | Weak or no signal | The unsent report, photos included, is kept on the phone (IndexedDB) and restored if the page is reopened. "Try again" re-sends with the same ID, so it is never stored twice. |
@@ -52,6 +52,11 @@ the backend and frontend running locally:
 ```bash
 node tests/e2e.cjs path/to/photo.jpg path/to/axe.min.js ./screenshots
 ```
+
+Milestone 5 added `tests/e2e-m5.cjs` (weak signal, large and HEIC photos, server errors,
+keyboard-only use, 320 px screens, script injection, spam limit, and an audit of every address
+contacted). Serve the frontend with `python3 tests/serve_like_pages.py . 600` for realistic
+caching. Results are in `../docs/testing/test-report.md`.
 
 The iPhone run uses Chromium with iPhone screen settings. It is **not** real Safari,
 so testing on real phones is still needed (Milestone 5).

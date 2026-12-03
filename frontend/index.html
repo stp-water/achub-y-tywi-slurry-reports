@@ -10,6 +10,12 @@
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
   <script defer src="vendor/leaflet/leaflet.js"></script>
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/i18n.js">
+  <link rel="modulepreload" href="js/draft.js">
+  <link rel="modulepreload" href="js/photos.js">
+  <link rel="modulepreload" href="js/map.js">
   <script type="module" src="js/form.js"></script>
 </head>
 <body>
@@ -36,11 +42,16 @@
         <!-- Location (required) -->
         <section class="block" aria-labelledby="loc-h">
           <h2 id="loc-h"><span data-i18n="text.location_title"></span> <span class="req">(<span data-i18n="text.required"></span>)</span></h2>
-          <div id="map" class="map" role="application" data-i18n-attr="aria-label:text.map_label"></div>
+          <div class="map-wrap">
+            <div id="map" class="map" role="application" data-i18n-attr="aria-label:text.map_label"></div>
+            <span class="map-crosshair" aria-hidden="true"></span>
+          </div>
           <p id="loc-status" class="hint" aria-live="polite"></p>
           <div class="row-buttons">
             <button type="button" id="use-gps" class="btn secondary" data-i18n="text.location_use_mine"></button>
+            <button type="button" id="pin-centre" class="btn secondary" data-i18n="text.location_pin_centre"></button>
             <button type="button" id="toggle-site" class="btn secondary" aria-pressed="false" data-i18n="text.location_site_add"></button>
+            <button type="button" id="site-centre" class="btn secondary" data-i18n="text.location_site_centre" hidden></button>
           </div>
           <p class="hint" data-i18n="text.map_hint"></p>
         </section>

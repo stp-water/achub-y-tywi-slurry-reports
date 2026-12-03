@@ -1,14 +1,16 @@
 # Pinned versions. Install with: pip install -r requirements.txt
-fastapi==0.115.6
-uvicorn[standard]==0.34.0
-sqlalchemy==2.0.36
-python-multipart==0.0.20
-pillow==11.1.0
-pillow-heif==0.21.0
-argon2-cffi==23.1.0
-httpx==0.28.1
-shapely==2.0.6
-pyproj==3.7.0
-tzdata==2025.2
+# Upgraded 3 Dec 2026 (Milestone 5) to clear all known vulnerabilities reported by pip-audit.
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn[standard]==0.55.0
+sqlalchemy==2.1.9
+python-multipart==0.0.34
+pillow==13.0.0
+pillow-heif==1.9.0
+argon2-cffi==25.1.0
+httpx==0.29.0
+shapely==2.2.0
+pyproj==3.8.0
+tzdata==2026.6
 # testing only
-pytest==8.3.4
+pytest==9.2.0

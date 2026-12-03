@@ -13,6 +13,7 @@ so the files stay small.
 """
 import io
 import json
+import re
 import sqlite3
 import struct
 import sys
@@ -38,8 +39,11 @@ UA = {"User-Agent": "AchubYTywi-SlurryReports/0.1 (reference data update)"}
 
 
 def fetch(url: str, timeout=300) -> bytes:
+    # Only the fixed https:// addresses above are ever fetched (no file:// or other schemes).
+    if not url.startswith("https://"):
+        raise ValueError("Only https:// downloads are allowed")
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:  # nosec B310 - scheme checked above
         return r.read()
 
 
@@ -99,8 +103,12 @@ def main() -> int:
         geom_col = con.execute("SELECT column_name FROM gpkg_geometry_columns WHERE table_name=?", (table,)).fetchone()[0]
         name_col = "name1" if "name1" in cols else ("watercourse_name" if "watercourse_name" in cols else None)
         id_col = "id" if "id" in cols else ("identifier" if "identifier" in cols else cols[0])
+        # Table and column names come from the downloaded file, so only plain names are accepted.
+        for ident in (table, geom_col, id_col, name_col or "x"):
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", ident):
+                raise ValueError(f"Unexpected name in OS Open Rivers file: {ident!r}")
         rivers = []
-        sql = f'SELECT "{geom_col}", {f"{chr(34)}{name_col}{chr(34)}" if name_col else "NULL"}, "{id_col}" FROM "{table}"'
+        sql = f'SELECT "{geom_col}", {f"{chr(34)}{name_col}{chr(34)}" if name_col else "NULL"}, "{id_col}" FROM "{table}"'  # nosec B608 - names validated above
         for blob, nm, rid in con.execute(sql):
             g = gpkg_geometry(blob)
             gx0, gy0, gx1, gy1 = g.bounds

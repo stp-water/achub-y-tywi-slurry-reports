@@ -1,0 +1,8 @@
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+
+No known vulnerabilities found

@@ -36,7 +36,11 @@ def process_and_save(raw: bytes, photo_dir: Path, max_edge_px: int, max_bytes: i
     try:
         with Image.open(io.BytesIO(raw)) as probe:
             fmt = (probe.format or "").upper()
+            too_many_pixels = probe.width * probe.height > Image.MAX_IMAGE_PIXELS
             probe.verify()
+        if too_many_pixels:
+            # Pillow only warns between 1x and 2x this limit, so refuse it here
+            raise ApiError(413, "PHOTO_TOO_LARGE", field="photos")
         if fmt not in ALLOWED_FORMATS:
             raise ApiError(400, "PHOTO_TYPE_NOT_ALLOWED", field="photos")
         img = Image.open(io.BytesIO(raw))

@@ -66,6 +66,15 @@ legend { font-weight: 700; font-size: 19px; padding: 0 4px; }
 .field-label { display: block; font-weight: 600; margin: 10px 0 4px; }
 
 .map { height: 260px; border-radius: 8px; border: 1px solid var(--line); z-index: 0; }
+.map-wrap { position: relative; }
+/* Marks the map centre for the "Put pin at map centre" buttons (keyboard and non-drag alternative) */
+.map-crosshair { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  pointer-events: none; z-index: 500; }
+.map-crosshair::before, .map-crosshair::after { content: ""; position: absolute; background: #000;
+  box-shadow: 0 0 0 1px #fff; }
+.map-crosshair::before { left: 10px; top: 0; width: 2px; height: 22px; }
+.map-crosshair::after { top: 10px; left: 0; height: 2px; width: 22px; }
+.btn[hidden] { display: none; }
 .row-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .row-buttons .btn { flex: 1 1 200px; }
 

@@ -5,14 +5,33 @@ import { api } from "./api.js";
 const CACHE_KEY = "ayt-config-en";
 let config = null;
 
+async function fetchAndKeep() {
+  const fresh = await api("/api/config/public?lang=en", { timeoutMs: 15000 });
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify(fresh)); } catch { /* storage full or blocked */ }
+  return fresh;
+}
+
+const lookup = (cfg, path) => path.split(".").reduce((o, k) => (o && o[k] !== undefined ? o[k] : undefined), cfg);
+
+// An older saved copy may lack wording added in an update; then wait for a fresh one.
+function coversPage(cfg) {
+  const keys = [...document.querySelectorAll("[data-i18n]")].map((el) => el.dataset.i18n);
+  document.querySelectorAll("[data-i18n-attr]").forEach((el) =>
+    el.dataset.i18nAttr.split(";").forEach((pair) => keys.push(pair.split(":")[1].trim())));
+  return keys.every((k) => typeof lookup(cfg, k) === "string");
+}
+
+// If the phone already has a copy, use it at once (no waiting on weak signal) and
+// quietly fetch a fresh copy for next time. First visit: wait for the server.
 export async function loadConfig() {
-  try {
-    config = await api("/api/config/public?lang=en", { timeoutMs: 15000 });
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify(config)); } catch { /* storage full or blocked */ }
-  } catch (e) {
-    try { config = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch { config = null; }
-    if (!config) throw e;
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch { cached = null; }
+  if (cached && cached.text && cached.signs && coversPage(cached)) {
+    config = cached;
+    fetchAndKeep().catch(() => { /* keep using the saved copy */ });
+    return config;
   }
+  config = await fetchAndKeep();
   return config;
 }
 

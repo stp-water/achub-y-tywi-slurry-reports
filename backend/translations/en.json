@@ -108,7 +108,7 @@
     "location_site_remove": "Remove spreading-site pin",
     "location_site_hint": "Drag the orange pin to where the spreading is.",
     "map_hint": "Tap the map or drag the pin to change the location.",
-    "map_label": "Map. Tap to place the pin.",
+    "map_label": "Map. Tap to place the pin, or move the map with the arrow keys and use the button below to place the pin at the centre.",
     "when_time_label": "Date and time you saw it",
     "photo_add": "Take or choose a photo",
     "photo_remove": "Remove photo",
@@ -122,7 +122,9 @@
     "optional": "optional",
     "fix_errors": "Please fix the problem below and send again.",
     "skip_to_form": "Skip to the report form",
-    "phone_label": "Phone"
+    "phone_label": "Phone",
+    "location_pin_centre": "Put pin at map centre",
+    "location_site_centre": "Put orange pin at map centre"
   },
   "errors": {
     "VALIDATION_ERROR": "Something in the form is not right. Please check and try again.",
@@ -137,7 +139,8 @@
     "CSRF_FAILED": "Your session has expired. Please refresh the page and try again.",
     "ACCOUNT_DISABLED": "This account is disabled.",
     "NOT_FOUND": "Not found.",
-    "SERVER_ERROR": "Something went wrong on our side. Please try again later."
+    "SERVER_ERROR": "Something went wrong on our side. Please try again later.",
+    "LENGTH_REQUIRED": "Your browser sent the report in a way we cannot accept. Please try again, or use a different browser."
   },
   "flags": {
     "closed_period": "May be in a closed period: depends on land and soil type, which the reporter cannot see.",

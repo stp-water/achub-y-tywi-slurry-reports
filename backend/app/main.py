@@ -6,6 +6,7 @@ import logging
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 
 from . import errors
@@ -36,6 +37,7 @@ def create_app(settings: Settings | None = None, *, email_sender=None, nrw_clien
     app.state.login_limiter = RateLimiter(*s.rate(s.login_rate_limit))
 
     errors.install(app)
+    app.add_middleware(GZipMiddleware, minimum_size=1000)  # smaller replies on weak signal
     app.add_middleware(CORSMiddleware, allow_origins=[s.frontend_origin], allow_credentials=True,
                        allow_methods=["GET", "POST", "PUT", "PATCH"], allow_headers=["Content-Type", "X-CSRF-Token"],
                        expose_headers=["Content-Disposition", "Retry-After"])
@@ -43,6 +45,9 @@ def create_app(settings: Settings | None = None, *, email_sender=None, nrw_clien
     @app.middleware("http")
     async def limits_and_headers(request: Request, call_next):
         length = request.headers.get("content-length")
+        if length is None and "chunked" in request.headers.get("transfer-encoding", "").lower():
+            # Browsers always state the size of a report; without it the size limit could be skipped.
+            return JSONResponse(error_body("LENGTH_REQUIRED"), status_code=411)
         if length and length.isdigit() and int(length) > s.max_request_mb * 1024 * 1024:
             return JSONResponse(error_body("REQUEST_TOO_LARGE"), status_code=413)
         response = await call_next(request)

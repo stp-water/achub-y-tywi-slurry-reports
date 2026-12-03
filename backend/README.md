@@ -53,3 +53,13 @@ The tests never contact NRW, OS or any mail server.
   DataMapWales: Open Government Licence. "Contains Natural Resources Wales
   information © Natural Resources Wales and Database Right. All rights Reserved."
 - OS Open Rivers: OS OpenData. "Contains OS data © Crown copyright and database right."
+
+## Before going live: proxy setting
+
+The spam limit counts reports per connection address. If the backend runs behind a hosting
+provider's proxy, set `FORWARDED_ALLOW_IPS` to that proxy's addresses; otherwise every
+reporter shares one limit. (uvicorn documentation, `--forwarded-allow-ips`.)
+
+## Tests
+
+`.venv/bin/python -m pytest -q` runs 92 tests. Milestone 5 results: `../docs/testing/test-report.md`.

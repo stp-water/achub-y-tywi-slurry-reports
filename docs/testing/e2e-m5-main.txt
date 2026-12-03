@@ -1,0 +1,25 @@
+PASS  [Pixel 7, Slow 3G] first visit, repeat visit and sending a report with a 12 MP photo
+PASS  [Pixel 7] 12 MP photo: location metadata removed before it leaves the phone
+PASS  [Pixel 7] iPhone HEIC photo the browser cannot shrink is still sent and stored as JPEG
+PASS  [Pixel 7] a file that is not a photo gives a clear message and the report can still be fixed and sent
+PASS  [iPhone 13] server error (503) keeps the report on the phone and Try again works
+PASS  [iPhone 13] tapping Send twice quickly creates only one report
+PASS  [Desktop, keyboard only, location refused] report can be completed without a mouse
+PASS  [320 px wide, WCAG 1.4.10 Reflow] form, error and confirmation fit without sideways scrolling
+PASS  [Accessibility] axe WCAG 2.2 AA on the form with the new map buttons and orange pin
+PASS  [Desktop admin] script and HTML in a report are shown as plain text and never run
+PASS  [Audit] the only addresses the browser contacted were this computer's test servers
+
+Measurements:
+  Slow 3G: first visit, form ready to use (no cache): 9.4 s
+  Slow 3G: repeat visit, form ready to use (saved copy on the phone): 2.1 s
+  Shrinking a 2.6 MB, 12 MP photo on the phone: 0.2 s
+  Slow 3G: sending the report with one photo: 4.0 s
+  Upload size after shrinking (original 2.6 MB): 92 KB
+
+Addresses the browser asked for:
+  localhost:8080: contacted
+  localhost:8000: contacted
+  tile.openstreetmap.org: redirected to this computer (never left it)
+
+11 passed, 0 failed

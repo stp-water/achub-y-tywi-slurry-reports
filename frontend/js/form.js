@@ -108,6 +108,17 @@ function setupMap() {
   map.on("click", (e) => setLocation({ lat: e.latlng.lat, lng: e.latlng.lng, source: "pin" }, false));
   $("use-gps").addEventListener("click", locate);
   $("toggle-site").addEventListener("click", toggleSite);
+  // Keyboard and no-drag alternatives (WCAG 2.1.1 and 2.5.7): place a pin where the crosshair is.
+  $("pin-centre").addEventListener("click", () => {
+    const c = map.getCenter();
+    setLocation({ lat: c.lat, lng: c.lng, source: "pin" }, false);
+  });
+  $("site-centre").addEventListener("click", () => {
+    if (!sitePin) return;
+    sitePin.setLatLng(map.getCenter());
+    sitePin.fire("dragend");
+    $("loc-status").textContent = t("text.location_pin_set");
+  });
 }
 
 function locate() {
@@ -153,6 +164,7 @@ function toggleSite() {
     state.site = null;
     btn.textContent = t("text.location_site_add");
     btn.setAttribute("aria-pressed", "false");
+    $("site-centre").hidden = true;
   } else {
     const c = state.location ? [state.location.lat + 0.001, state.location.lng + 0.001] : map.getCenter();
     placeSite(c);
@@ -169,6 +181,7 @@ function placeSite(ll) {
   const btn = $("toggle-site");
   btn.textContent = t("text.location_site_remove");
   btn.setAttribute("aria-pressed", "true");
+  $("site-centre").hidden = false;
 }
 
 // ---------- when ----------
@@ -339,12 +352,12 @@ async function onSubmit(e) {
     showError(t("errors.LOCATION_REQUIRED"), "location");
     return;
   }
+  setSending(true);  // straight away, so a quick second tap is ignored
   await saveDraft(collectDraft());  // make sure it is on the phone before trying
   const form = new FormData();
   form.append("report", JSON.stringify(buildReport()));
   state.photos.forEach((p, i) => form.append("photos", p.blob, `photo-${i + 1}.jpg`));
 
-  setSending(true);
   try {
     const res = await api("/api/reports", { method: "POST", form, timeoutMs: 120000 });
     await clearDraft();
@@ -387,6 +400,7 @@ async function resetForm() {
   if (sitePin) { map.removeLayer(sitePin); sitePin = null; }
   $("toggle-site").textContent = t("text.location_site_add");
   $("toggle-site").setAttribute("aria-pressed", "false");
+  $("site-centre").hidden = true;
   renderThumbs();
   $("comments").dispatchEvent(new Event("input"));
   $("draft-notice").hidden = true;

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" class="admin">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- At deployment, replace http://localhost:8000 with the API address. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' http://localhost:8000; base-uri 'none'; object-src 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin · Achub y Tywi</title>
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="../vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="../js/admin/admin.js"></script>
+</head>
+<body class="admin">
+  <header class="topbar">
+    <span class="org" data-i18n="admin.title">Achub y Tywi admin</span>
+    <nav class="admin-nav" id="nav" hidden aria-label="Admin">
+      <a href="#reports" data-route="reports" data-i18n="admin.nav_reports"></a>
+      <a href="#summary" data-route="summary" data-i18n="admin.nav_summary"></a>
+      <a href="#settings" data-route="settings" data-i18n="admin.nav_settings"></a>
+      <span id="who"></span>
+      <button type="button" class="link-button" id="logout" data-i18n="admin.logout"></button>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <p id="boot" role="status">Loading…</p>
+    <div id="msg" class="notice" role="status" aria-live="polite" hidden></div>
+    <div id="view"></div>
+  </main>
+</body>
+</html>

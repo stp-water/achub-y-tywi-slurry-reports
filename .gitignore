@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+backend/data/reports.db*
+backend/data/photos/
+.pytest_cache/
+node_modules/
+frontend/screenshots/

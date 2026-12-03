@@ -1,0 +1,216 @@
+<title>Slurry Report Wireframes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: design review for a small charity
+   IDEA a printed set of phone screens pinned on a board, numbered in reading order
+   PICTURE the phone screens themselves, drawn at real size
+   COLOUR stone ground, black ink, river green for actions, brick for warnings
+   TYPE Schibsted Grotesk throughout
+   LAYOUT title and status across the top; screens in a wrapping row of phone frames; admin screens wider below */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141414,#ece9e4);--mute:light-dark(#5b5853,#a9a49c);--panel:light-dark(#fff,#211f1c);--line:light-dark(#c9c5be,#3a3733);--go:light-dark(#0f5a47,#5cc4a3);--goink:light-dark(#fff,#0b1f19);--warn:light-dark(#c8371e,#ff8a72);--warnbg:light-dark(#fbe9e5,#3a1d17);--soft:light-dark(#f1efeb,#2a2825);--water:light-dark(#9cc7d8,#2c5868)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1500px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-size:24px;margin:28px 0 12px;letter-spacing:-.01em}
+.lede{max-width:70ch;margin:0;color:var(--mute)}
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px}
+.keys span{white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:1px 7px;border-radius:4px;background:var(--warnbg);color:var(--warn);font-weight:500}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+.wide{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:22px;align-items:start}
+.shot{margin:0}
+.shot figcaption{font-size:14px;margin:0 0 8px;font-weight:500}
+.shot figcaption b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;margin-right:6px}
+.phone{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 1px 0 var(--line)}
+.phone.admin{border-radius:10px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.bar small{font-weight:400;color:var(--mute)}
+.safety{background:var(--warnbg);border-left:4px solid var(--warn);padding:8px 10px;font-size:14px;border-radius:4px;margin-bottom:12px}
+.q{font-weight:700;font-size:16px;margin:14px 0 6px}
+.hint{font-size:13px;color:var(--mute);margin:2px 0 6px}
+.map{position:relative;height:150px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--soft)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.attr{position:absolute;right:4px;bottom:3px;font-size:11px;background:var(--panel);padding:0 4px;border-radius:3px}
+.btn{display:block;width:100%;min-height:48px;border-radius:8px;border:2px solid var(--go);background:var(--go);color:var(--goink);font:700 16px "Schibsted Grotesk",sans-serif;margin-top:8px}
+.btn.alt{background:transparent;color:var(--go)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.chk input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--go)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg span{border:1px solid var(--line);border-radius:8px;min-height:44px;display:grid;place-items:center;font-size:15px}
+.seg span.on{border:2px solid var(--go);font-weight:700}
+.field{border:1px solid var(--line);border-radius:8px;min-height:44px;padding:10px;font-size:15px;color:var(--mute)}
+.thumbs{display:flex;gap:8px}
+.thumbs i{width:64px;height:64px;border-radius:6px;background:var(--soft);border:1px dashed var(--line);display:grid;place-items:center;font-style:normal;font-size:24px;color:var(--mute)}
+.nrw{border:2px solid var(--ink);border-radius:8px;padding:10px;margin-top:14px;font-size:14px}
+.nrw b{font-size:16px}
+.links{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:12px;flex-wrap:wrap}
+a{color:var(--go)}
+.note{font-size:13px;color:var(--mute);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+details{font-size:14px;margin-top:8px}
+pre{white-space:pre-wrap;font:14px/1.45 ui-monospace,monospace;background:var(--soft);padding:10px;border-radius:6px;margin:8px 0;overflow-wrap:anywhere}
+.big{font-size:28px;font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:18px 0 8px}
+.ok{width:56px;height:56px;border-radius:50%;background:var(--go);color:var(--goink);display:grid;place-items:center;font-size:30px;margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--mute)}
+.pill{font-size:12px;padding:1px 6px;border-radius:10px;border:1px solid var(--line)}
+.pill.new{border-color:var(--go);color:var(--go)}
+.flag{background:var(--warnbg);color:var(--ink);border-radius:6px;padding:8px 10px;font-size:14px;margin:8px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.filters span{border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px;white-space:nowrap}
+.err{background:var(--warnbg);border:2px solid var(--warn);border-radius:8px;padding:10px;font-size:15px}
+</style>
+
+<div class="band">
+  <h1>Slurry report: mobile wireframes</h1>
+  <p class="lede">Milestone 2 draft for Achub y Tywi to approve. These sketches show the layout and order of the screens. They are not the final look. All wording is draft and will live in one translation file. Sign wording still needs West Wales Rivers Trust permission. Example data is made up.</p>
+  <div class="keys"><span><span class="tag">Draft</span> wording needs approval</span><span>Map: Leaflet + OpenStreetMap</span><span>Reports are anonymous: no name or email</span></div>
+
+  <h2>Public report form (phone)</h2>
+  <div class="row">
+    <figure class="shot"><figcaption><b>1</b>Top: safety and location</figcaption>
+      <div class="phone">
+        <div class="bar">Achub y Tywi <small>Report slurry</small></div>
+        <div class="safety"><span class="tag">Draft</span> Your safety comes first. Stay on public paths and roads. Do not enter fields, water or farmyards, and do not approach anyone.</div>
+        <div class="q">Where is it? <span class="hint">(required)</span></div>
+        <div class="map"><svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 110 C60 80 110 130 170 95 S270 40 340 60" fill="none" stroke="var(--water)" stroke-width="16" stroke-linecap="round"/><path d="M40 0 L70 150 M200 0 L230 150" stroke="var(--line)" stroke-width="3"/><circle cx="160" cy="88" r="24" fill="var(--go)" opacity=".15"/><path d="M160 88 l-9 -20 a11 11 0 1 1 18 0 z" fill="var(--go)"/><circle cx="160" cy="62" r="4" fill="var(--panel)"/></svg><span class="attr">© OpenStreetMap</span></div>
+        <p class="hint">Using your phone's location (about 12 m accurate).</p>
+        <button class="btn alt" type="button">Move the pin / mark where spreading is</button>
+        <div class="q">When did you see it?</div>
+        <div class="seg" style="grid-template-columns:1fr 1fr"><span class="on">Just now</span><span>Earlier: pick time</span></div>
+        <p class="note">If location is refused: "Drop a pin on the map to show where." Send stays off until there is a location.</p>
+      </div></figure>
+
+    <figure class="shot"><figcaption><b>2</b>What did you see?</figcaption>
+      <div class="phone">
+        <div class="q">Slurry in the water</div><p class="hint">Tick all that apply</p>
+        <label class="chk"><input type="checkbox">Water browner than normal</label>
+        <label class="chk"><input type="checkbox" checked>Foam on the water</label>
+        <label class="chk"><input type="checkbox" checked>Slurry smell</label>
+        <label class="chk"><input type="checkbox">Slurry coming straight from a pipe, store or vehicle into the water</label>
+        <label class="chk"><input type="checkbox">Run-off from a recently spread field into the water</label>
+        <details><summary>Not sure if it's slurry?</summary><p class="hint">Natural foam is usually lower to the water, with a brown tone and no smell. Detergent foam is bright white with a fragrant smell. Sewage fungus is grey and coats plants. If you are unsure, still always report it!</p></details>
+        <div class="q">Spreading concerns</div><p class="hint">Possible breaches, for NRW to assess</p>
+        <label class="chk"><input type="checkbox">Spreading right up to a river, stream or ditch</label>
+        <label class="chk"><input type="checkbox">Spreading near a visible spring or well</label>
+        <label class="chk"><input type="checkbox">On waterlogged, flooded, snowy or frozen ground</label>
+        <p class="note">…B4 to B7 continue in the same style.</p>
+      </div></figure>
+
+    <figure class="shot"><figcaption><b>3</b>Details and send</figcaption>
+      <div class="phone">
+        <div class="q">Is it still happening?</div>
+        <div class="seg"><span class="on">Yes</span><span>No</span><span>Not sure</span></div>
+        <div class="q">Photos <span class="hint">(recommended, up to 3)</span></div>
+        <div class="thumbs"><i>▣</i><i>▣</i><i>+</i></div>
+        <p class="hint">Opens your camera or gallery. Photos are made smaller before sending.</p>
+        <div class="q">Anything else?</div>
+        <div class="field" style="min-height:70px">Describe what you saw. Please do not name people or farms.</div>
+        <button class="btn" type="button">Send report</button>
+        <div class="nrw"><b>Also tell NRW?</b><br>Natural Resources Wales (NRW) incident hotline, 24 hours: <b style="white-space:nowrap">0300 065 3000</b><br><a href="https://naturalresources.wales/about-us/contact-us/report-an-incident/?lang=en">Report an incident online</a></div>
+        <div class="links"><a href="#t">No signal? Copy the offline template</a><a href="#p">Privacy notice (coming soon)</a></div>
+      </div></figure>
+
+    <figure class="shot"><figcaption><b>4</b>Sending failed</figcaption>
+      <div class="phone">
+        <div class="bar">Achub y Tywi <small>Report slurry</small></div>
+        <div class="err"><b>Not sent: weak or no signal.</b><br>Your report is saved on this phone. Nothing is lost.</div>
+        <button class="btn" type="button">Try again</button>
+        <p class="hint">You can close this page and come back; your answers will still be here.</p>
+        <p class="note">Sending again cannot create a duplicate (same submission ID).</p>
+      </div></figure>
+
+    <figure class="shot" id="t"><figcaption><b>5</b>Offline template</figcaption>
+      <div class="phone">
+        <div class="bar">Offline template <small>✕</small></div>
+        <p class="hint">Copy this into your phone's notes. Fill it in, then send a report when you have signal.</p>
+<pre>SLURRY REPORT (Achub y Tywi)
+Date and time seen:
+Where (place, road, nearest bridge):
+Water: browner / foam / smell /
+  from pipe or vehicle / run-off
+Spreading: near water / near spring /
+  wet or frozen ground / sprayed high /
+  steep or bad weather / other
+Still happening? yes / no / not sure
+Photos taken? yes / no
+Notes (please don't name people):</pre>
+        <button class="btn" type="button">Copy text</button>
+      </div></figure>
+
+    <figure class="shot"><figcaption><b>6</b>Confirmation</figcaption>
+      <div class="phone">
+        <div class="ok">✓</div>
+        <div class="big">Thank you. Your report has been received.</div>
+        <p>Reference: <b>AYT-7K3QX</b></p>
+        <p class="hint">Achub y Tywi will look at it. We don't give feedback on each report.</p>
+        <div class="nrw"><b>Want NRW to act?</b><br>Call <b style="white-space:nowrap">0300 065 3000</b> (24 hours) or <a href="https://naturalresources.wales/about-us/contact-us/report-an-incident/?lang=en">report online</a>. This site does not send your report to NRW.</div>
+        <button class="btn alt" type="button">Send another report</button>
+      </div></figure>
+  </div>
+
+  <h2>Admin area</h2>
+  <div class="wide">
+    <figure class="shot"><figcaption><b>7</b>Log in and report list</figcaption>
+      <div class="phone admin">
+        <div class="bar">Achub y Tywi admin <small>Reports · Settings · Log out</small></div>
+        <div class="filters"><span>From 1 Nov 2026</span><span>To 3 Dec 2026</span><span>Sign: any ▾</span><span>Status: any ▾</span><span>Export CSV</span><span>Export GeoJSON</span></div>
+        <div class="scroll"><table>
+          <thead><tr><th>Seen</th><th>Ref</th><th>Signs</th><th>Flags</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>3 Dec 07:30</td><td>AYT-7K3QX</td><td>A2 A3 B6</td><td>Closed period?</td><td><span class="pill new">New</span></td></tr>
+            <tr><td>3 Dec 08:05</td><td>AYT-Q2M8D</td><td>A1 A3</td><td>Group of 2</td><td><span class="pill new">New</span></td></tr>
+            <tr><td>28 Nov 14:10</td><td>AYT-H4W1P</td><td>B3</td><td>Closed period?</td><td><span class="pill">Reviewed</span></td></tr>
+          </tbody></table></div>
+        <p class="note">The login screen comes first: username, password, "Log in". It is limited to 5 tries in 15 minutes.</p>
+      </div></figure>
+
+    <figure class="shot"><figcaption><b>8</b>One report</figcaption>
+      <div class="phone admin">
+        <div class="bar">AYT-7K3QX <small>Status: New ▾</small></div>
+        <div class="map" style="height:120px"><svg viewBox="0 0 460 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-10 90 C90 50 170 110 260 70 S400 30 470 45" fill="none" stroke="var(--water)" stroke-width="16"/><path d="M230 72 l-8 -18 a10 10 0 1 1 16 0 z" fill="var(--go)"/><path d="M300 48 l-8 -18 a10 10 0 1 1 16 0 z" fill="var(--warn)"/></svg><span class="attr">© OpenStreetMap</span></div>
+        <div class="flag"><b>May be in a closed period</b>: depends on land and soil type, which the reporter cannot see. Matches: grassland, sandy or shallow soil (1 Sep–31 Dec); grassland, other soils (15 Oct–15 Jan); tillage, sandy or shallow (1 Aug–31 Dec); tillage, other soils (1 Oct–31 Jan).</div>
+        <dl class="kv"><dt>Seen</dt><dd>3 Dec 2026 07:30 (received 09:41)</dd><dt>Location</dt><dd>GPS, ±12 m · spreading site pin (red)</dd><dt>Signs</dt><dd>A2 Foam, A3 Smell, B6 Closed period</dd><dt>Still happening</dt><dd>Yes</dd><dt>Grid ref</dt><dd>SN 4512 2034</dd><dt>Watercourse</dt><dd>Example Brook, 35 m away (OS Open Rivers)</dd><dt>Catchment</dt><dd>Tywi operational catchment · water body GB0000000 (example)</dd><dt>Rainfall</dt><dd>6.4 mm in previous 24 h, nearest NRW gauge 4.2 km (source: NRW)</dd><dt>River level</dt><dd>1.42 m and rising, NRW station 3.1 km</dd><dt>Group</dt><dd>With AYT-Q2M8D</dd><dt>Comments</dt><dd>Brown foam below the bridge, strong smell.</dd></dl>
+        <div class="thumbs" style="margin-top:10px"><i>▣</i><i>▣</i></div>
+      </div></figure>
+
+    <figure class="shot"><figcaption><b>9</b>Settings: closed periods and admins</figcaption>
+      <div class="phone admin">
+        <div class="q" style="margin-top:0">Closed periods (reg. 18)</div>
+        <div class="scroll"><table><thead><tr><th>Land</th><th>Soil</th><th>From</th><th>To</th></tr></thead><tbody>
+          <tr><td>Grassland</td><td>Sandy or shallow</td><td>1 Sep</td><td>31 Dec</td></tr>
+          <tr><td>Grassland</td><td>All other soils</td><td>15 Oct</td><td>15 Jan</td></tr>
+          <tr><td>Tillage</td><td>Sandy or shallow</td><td>1 Aug</td><td>31 Dec</td></tr>
+          <tr><td>Tillage</td><td>All other soils</td><td>1 Oct</td><td>31 Jan</td></tr></tbody></table></div>
+        <div class="q">Exemptions</div>
+        <div class="scroll"><table><thead><tr><th>Year</th><th>From</th><th>To</th><th>Note</th></tr></thead><tbody>
+          <tr><td>2026</td><td>15 Oct</td><td>15 Nov</td><td>Reg. 18A: max 30 m³/ha, 3 weeks apart, not poultry manure</td></tr></tbody></table></div>
+        <button class="btn alt" type="button">Add exemption</button>
+        <div class="q">Admin accounts</div>
+        <p class="hint">Add a person, reset a password or disable an account.</p>
+      </div></figure>
+
+    <figure class="shot"><figcaption><b>10</b>Summary</figcaption>
+      <div class="phone admin">
+        <div class="bar">Summary <small>1 Nov – 3 Dec 2026 ▾ · Download CSV</small></div>
+        <dl class="kv" style="font-size:15px"><dt>Reports</dt><dd><b>14</b> (9 separate events)</dd><dt>Closed period?</dt><dd>7 reports</dd><dt>Still happening</dt><dd>Yes 6 · No 3 · Not sure 2 · No answer 3</dd></dl>
+        <div class="q">By sign</div>
+        <div class="scroll"><table><tbody>
+          <tr><td>A3 Slurry smell</td><td style="width:100%"><div style="height:10px;width:100%;background:var(--go);border-radius:3px"></div></td><td>8</td></tr>
+          <tr><td>A1 Water browner</td><td><div style="height:10px;width:75%;background:var(--go);border-radius:3px"></div></td><td>6</td></tr>
+          <tr><td>B6 Closed period</td><td><div style="height:10px;width:50%;background:var(--go);border-radius:3px"></div></td><td>4</td></tr>
+        </tbody></table></div>
+        <div class="q">By sub-catchment and month</div>
+        <div class="scroll"><table><thead><tr><th>Sub-catchment</th><th>Nov</th><th>Dec</th></tr></thead><tbody>
+          <tr><td>Example catchment A</td><td>4</td><td>1</td></tr><tr><td>Example catchment B</td><td>3</td><td>2</td></tr><tr><td>Not identified</td><td>3</td><td>1</td></tr></tbody></table></div>
+        <p class="note">Counts only, no maps. Ignored reports are left out.</p>
+      </div></figure>
+  </div>
+</div>

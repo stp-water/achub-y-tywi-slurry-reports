@@ -1,0 +1,240 @@
+=== 1. GET /api/config/public (excerpt)
+{
+ "signs_A": [
+  "A1",
+  "A2",
+  "A3",
+  "A4",
+  "A5"
+ ],
+ "signs_B": [
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "B5",
+  "B6",
+  "B7"
+ ],
+ "nrw": {
+  "url": "https://naturalresources.wales/about-us/contact-us/report-an-incident/?lang=en",
+  "hotline": "0300 065 3000",
+  "hours": "24 hours"
+ },
+ "privacy_url": null,
+ "limits": {
+  "max_photos": 3,
+  "max_photo_mb": 8.0,
+  "photo_max_edge_px": 1600,
+  "comments_max_chars": 2000
+ }
+}
+
+=== 2. POST /api/reports (4 test reports)
+Llandeilo bridge -> 201 {'id': '77fbdf68-df49-4255-8253-c44407a6c864', 'reference': 'AYT-STV6G', 'message': 'Thank you. Your report has been received.'}
+Llandeilo, 300 m away (same event?) -> 201 {'id': 'd0b976d0-c975-443c-9311-68b148e469f3', 'reference': 'AYT-CJK7D', 'message': 'Thank you. Your report has been received.'}
+Nantgaredig (B6 closed period) -> 201 {'id': '29b43474-1a23-495f-862a-2115a26bb5f7', 'reference': 'AYT-SPKD5', 'message': 'Thank you. Your report has been received.'}
+Llandovery (summer, no flag) -> 201 {'id': 'cfc1cc6a-2ec5-42cc-b165-7048cca21aac', 'reference': 'AYT-CSGEG', 'message': 'Thank you. Your report has been received.'}
+
+=== 3. Validation example: no location
+400 {'error': {'code': 'LOCATION_REQUIRED', 'message': 'Please add a location: allow location or drop a pin on the map.', 'field': 'location'}}
+
+=== 4. Admin login
+200 {'username': 'demo-admin'}
+
+=== 5. GET /api/admin/reports/{id} (first report)
+{
+ "reference": "AYT-STV6G",
+ "event_time": "2026-12-03T07:30:00Z",
+ "signs": [
+  {
+   "code": "A1",
+   "label": "Water browner than normal"
+  },
+  {
+   "code": "A2",
+   "label": "Foam on the water"
+  },
+  {
+   "code": "A3",
+   "label": "Slurry smell"
+  }
+ ],
+ "still_happening": "yes",
+ "place": {
+  "status": "ok",
+  "grid_ref": "SN 6289 2222",
+  "catchment": {
+   "operational_catchment": "Tywi",
+   "water_body_id": "GB110060036250",
+   "water_body_name": "Tywi (Llandovery Bran to Cothi confl)"
+  },
+  "watercourse": {
+   "name": "Afon Tywi",
+   "os_river_id": "4403371C-1C97-4916-A2F0-626B0F399AD0",
+   "distance_m": 264.0
+  }
+ },
+ "weather": {
+  "status": "not_available"
+ },
+ "river_level": {
+  "status": "not_available"
+ },
+ "flags": {
+  "closed_period": {
+   "may_apply": true,
+   "date_checked": "2026-12-03",
+   "matches": [
+    {
+     "land": "grassland",
+     "soil": "sandy_or_shallow",
+     "from": "09-01",
+     "to": "12-31"
+    },
+    {
+     "land": "grassland",
+     "soil": "other",
+     "from": "10-15",
+     "to": "01-15"
+    },
+    {
+     "land": "tillage",
+     "soil": "sandy_or_shallow",
+     "from": "08-01",
+     "to": "12-31"
+    },
+    {
+     "land": "tillage",
+     "soil": "other",
+     "from": "10-01",
+     "to": "01-31"
+    }
+   ],
+   "exemption": null,
+   "text": "May be in a closed period: depends on land and soil type, which the reporter cannot see."
+  }
+ },
+ "merge_group": {
+  "id": "7515739e-ee67-4f64-b290-688d0cef15a9",
+  "report_ids": [
+   "77fbdf68-df49-4255-8253-c44407a6c864",
+   "d0b976d0-c975-443c-9311-68b148e469f3"
+  ]
+ },
+ "email_status": "sent"
+}
+photos: [{'id': '5426ffb7-fb6c-478c-90d8-67da9ad2dc4b', 'url': '/api/admin/photos/5426ffb7-fb6c-478c-90d8-67da9ad2dc4b', 'width': 1600, 'height': 1067}]
+
+=== 6. Third report flags
+{
+ "closed_period": {
+  "may_apply": true,
+  "date_checked": "2026-12-02",
+  "matches": [
+   {
+    "land": "grassland",
+    "soil": "sandy_or_shallow",
+    "from": "09-01",
+    "to": "12-31"
+   },
+   {
+    "land": "grassland",
+    "soil": "other",
+    "from": "10-15",
+    "to": "01-15"
+   },
+   {
+    "land": "tillage",
+    "soil": "sandy_or_shallow",
+    "from": "08-01",
+    "to": "12-31"
+   },
+   {
+    "land": "tillage",
+    "soil": "other",
+    "from": "10-01",
+    "to": "01-31"
+   }
+  ],
+  "exemption": null,
+  "text": "May be in a closed period: depends on land and soil type, which the reporter cannot see."
+ }
+}
+
+=== 7. GET /api/admin/summary
+{
+ "from": null,
+ "to": null,
+ "total_reports": 4,
+ "total_events": 3,
+ "by_month": [
+  {
+   "month": "2026-06",
+   "reports": 1,
+   "events": 1
+  },
+  {
+   "month": "2026-12",
+   "reports": 3,
+   "events": 2
+  }
+ ],
+ "by_sign": [
+  {
+   "code": "A1",
+   "label": "Water browner than normal",
+   "reports": 1
+  },
+  {
+   "code": "A2",
+   "label": "Foam on the water",
+   "reports": 2
+  },
+  {
+   "code": "A3",
+   "label": "Slurry smell",
+   "reports": 2
+  },
+  {
+   "code": "A5",
+   "label": "Run-off from a recently spread field into the water",
+   "reports": 1
+  },
+  {
+   "code": "B3",
+   "label": "Spreading on waterlogged, flooded, snow-covered or frozen ground",
+   "reports": 1
+  },
+  {
+   "code": "B6",
+   "label": "Spreading in the closed period (winter)",
+   "reports": 1
+  }
+ ],
+ "by_catchment": [
+  {
+   "operational_catchment": "Tywi",
+   "reports": 4
+  }
+ ],
+ "by_still_happening": {
+  "yes": 2,
+  "no": 1,
+  "not_sure": 1,
+  "not_answered": 0
+ },
+ "closed_period_may_apply": 3,
+ "weather_available": 0
+}
+
+=== 8. GET /api/admin/export.csv
+id,reference,received_at,observed_at,event_time,latitude,longitude,location_source,accuracy_m,site_latitude,site_longitude,A1,A2,A3,A4,A5,B1,B2,B3,B4,B5,B6,B7,signs,still_happening,comments,rainfall_mm,rain_gauge,weather_status,river_level_m,river_trend,river_station,grid_ref,operational_catchment,water_body_id,water_body_name,watercourse_name,watercourse_distance_m,closed_period_may_apply,merge_group_id,status,photo_count
+cfc1cc6a-2ec5-42cc-b165-7048cca21aac,AYT-CSGEG,2026-12-03T10:21:45.335909Z,2026-06-15T10:00:00Z,2026-06-15T10:00:00Z,51.9946,-3.799,gps,10.0,,,0,0,0,0,1,0,0,0,0,0,0,0,A5,no,,,,not_available,,,,SN 7658 3443,Tywi,GB110060036270,Gwydderig - conf with Bran to confluence with Tywi,Nant Bawddwr,151.0,0,,new,0
+29b43474-1a23-495f-862a-2115a26bb5f7,AYT-SPKD5,2026-12-03T10:21:45.320279Z,2026-12-02T14:00:00Z,2026-12-02T14:00:00Z,51.866,-4.182,gps,10.0,,,0,0,0,0,0,0,0,1,0,0,1,0,B3;B6,not_sure,TEST DATA: tanker spreading on waterlogged field.,,,not_available,,,,SN 4985 2085,Tywi,GB110060036300,Cothi - headwaters to confluence with Tywi,Afon Cothi,293.0,1,,new,0
+77fbdf68-df49-4255-8253-c44407a6c864,AYT-STV6G,2026-12-03T10:21:45.170588Z,2026-12-03T07:30:00Z,2026-12-03T07:30:00Z,51.8817,-3.9934,gps,10.0,,,1,1,1,0,0,0,0,0,0,0,0,0,A1;A2;A3,yes,"TEST DATA: brown foam below the bridge, strong smell.",,,not_available,,,,SN 6289 2222,Tywi,GB110060036250,Tywi (Llandovery Bran to Cothi confl),Afon Tywi,264.0,1,7515739e-ee67-4f64-b290-688d0cef15a9,reviewed,1
+d0b976d0-c975-443c-9311-68b148e469f3,AYT-CJK7D,2026-12-03T10:21:45.272886Z,2026-12-03T08:05:00Z,2026-12-03T08:05:00Z,51.884,-3.995,gps,10.0,,,0,1,1,0,0,0,0,0,0,0,0,0,A2;A3,yes,TEST DATA: foam on the water.,,,not_available,,,,SN 6278 2248,Tywi,GB110060036250,Tywi (Llandovery Bran to Cothi confl),Afon Tywi,495.0,1,7515739e-ee67-4f64-b290-688d0cef15a9,new,0
+
+# Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved.
+# Contains OS data © Crown copyright and database right.
+

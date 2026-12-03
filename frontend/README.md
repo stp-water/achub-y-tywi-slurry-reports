@@ -1,0 +1,57 @@
+# Achub y Tywi slurry reports: frontend
+
+Plain HTML, CSS and JavaScript (no build step, no framework). Two pages:
+
+- `index.html`: the public report form (mobile-first)
+- `admin/index.html`: the admin area (login, reports, summary, settings)
+
+All wording comes from the backend's translation file (`backend/translations/en.json`)
+through `GET /api/config/public`. The phone keeps the last copy, so repeat visits
+work with weak signal.
+
+## Run it on your computer
+
+Start the backend first (see `../backend/README.md`, with
+`FRONTEND_ORIGIN=http://localhost:8080` and `COOKIE_SECURE=false`). Then:
+
+```bash
+cd frontend
+python3 -m http.server 8080
+```
+
+Open http://localhost:8080/ for the form and http://localhost:8080/admin/ for the admin area.
+
+## Deploying (GitHub Pages)
+
+1. In `js/config.js`, set `API_BASE` to the backend address (e.g. `https://api.<domain>`).
+2. In the `Content-Security-Policy` line near the top of `index.html` and
+   `admin/index.html`, replace `http://localhost:8000` with the same address.
+3. Publish the `frontend/` folder with GitHub Pages on a custom domain such as
+   `report.<domain>`. The frontend and backend must share the same main domain so
+   the admin login cookie works.
+
+## How it works
+
+| Need | How |
+|---|---|
+| Location required | Phone GPS (HTTPS or localhost only). If refused, the reporter taps the map to drop a pin. |
+| Second location | "Also mark where spreading is" adds an orange pin. |
+| Photos | Standard file input (camera or gallery). Shrunk to 1600 px JPEG on the phone, which also drops photo metadata. |
+| Weak or no signal | The unsent report, photos included, is kept on the phone (IndexedDB) and restored if the page is reopened. "Try again" re-sends with the same ID, so it is never stored twice. |
+| Offline template | Plain text with a Copy button. |
+| Map | Leaflet 1.9.4 (self-hosted, `vendor/leaflet`) + OpenStreetMap tiles with attribution. No offline tile download (OSM tile policy). |
+| Security | Content-Security-Policy allows scripts only from this site. Server text is always inserted as plain text. |
+
+## Browser tests
+
+`tests/e2e.cjs` runs the form on Pixel 7 and iPhone 13 emulation and the admin area on
+desktop. It covers GPS and pin locations, photos, weak signal, the offline template,
+and WCAG 2.2 AA checks with axe-core. It needs Playwright with Chromium, axe-core, and
+the backend and frontend running locally:
+
+```bash
+node tests/e2e.cjs path/to/photo.jpg path/to/axe.min.js ./screenshots
+```
+
+The iPhone run uses Chromium with iPhone screen settings. It is **not** real Safari,
+so testing on real phones is still needed (Milestone 5).

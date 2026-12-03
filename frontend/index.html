@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Security: only load code from this site. At deployment, replace http://localhost:8000 with the API address. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' http://localhost:8000; base-uri 'none'; object-src 'none'">
+  <meta name="theme-color" content="#0f5a47">
+  <title>Report slurry pollution · Achub y Tywi</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/form.js"></script>
+</head>
+<body>
+  <a class="skip" href="#report-form" data-i18n="text.skip_to_form">Skip to the report form</a>
+  <header class="topbar">
+    <span class="org" data-i18n="text.org_name">Achub y Tywi</span>
+    <span class="title" data-i18n="text.site_title">Report slurry pollution</span>
+  </header>
+
+  <main id="main">
+    <p id="boot" class="boot" role="status">Loading…</p>
+    <p id="boot-error" class="notice error" hidden>This page needs a signal to load the first time. Please try again when you have signal.</p>
+
+    <!-- ===== The report form ===== -->
+    <section id="form-view" hidden>
+      <div class="safety" role="note" data-i18n="text.safety"></div>
+      <div id="draft-notice" class="notice info" hidden>
+        <span data-i18n="text.draft_restored"></span>
+        <button type="button" id="draft-clear" class="link-button" data-i18n="text.draft_clear"></button>
+      </div>
+      <div id="form-error" class="notice error" role="alert" tabindex="-1" hidden></div>
+
+      <form id="report-form" novalidate>
+        <!-- Location (required) -->
+        <section class="block" aria-labelledby="loc-h">
+          <h2 id="loc-h"><span data-i18n="text.location_title"></span> <span class="req">(<span data-i18n="text.required"></span>)</span></h2>
+          <div id="map" class="map" role="application" data-i18n-attr="aria-label:text.map_label"></div>
+          <p id="loc-status" class="hint" aria-live="polite"></p>
+          <div class="row-buttons">
+            <button type="button" id="use-gps" class="btn secondary" data-i18n="text.location_use_mine"></button>
+            <button type="button" id="toggle-site" class="btn secondary" aria-pressed="false" data-i18n="text.location_site_add"></button>
+          </div>
+          <p class="hint" data-i18n="text.map_hint"></p>
+        </section>
+
+        <!-- When -->
+        <fieldset class="block">
+          <legend data-i18n="text.when_title"></legend>
+          <div class="segmented two">
+            <label><input type="radio" name="when" value="now" checked> <span data-i18n="text.when_now"></span></label>
+            <label><input type="radio" name="when" value="earlier"> <span data-i18n="text.when_earlier"></span></label>
+          </div>
+          <div id="when-picker" hidden>
+            <label for="observed-at" class="field-label" data-i18n="text.when_time_label"></label>
+            <input type="datetime-local" id="observed-at" name="observed_at" class="input">
+          </div>
+        </fieldset>
+
+        <!-- Track A -->
+        <fieldset class="block" id="track-a">
+          <legend data-i18n="text.track_a_title"></legend>
+          <p class="hint" data-i18n="text.tick_all"></p>
+          <div class="checks" data-track="A"></div>
+          <details class="help">
+            <summary data-i18n="text.not_slurry_title"></summary>
+            <p data-i18n="text.not_slurry_help"></p>
+          </details>
+        </fieldset>
+
+        <!-- Track B -->
+        <fieldset class="block" id="track-b">
+          <legend data-i18n="text.track_b_title"></legend>
+          <p class="hint" data-i18n="text.track_b_subtitle"></p>
+          <div class="checks" data-track="B"></div>
+        </fieldset>
+
+        <!-- Still happening -->
+        <fieldset class="block">
+          <legend data-i18n="text.still_title"></legend>
+          <div class="segmented three">
+            <label><input type="radio" name="still" value="yes"> <span data-i18n="text.still_yes"></span></label>
+            <label><input type="radio" name="still" value="no"> <span data-i18n="text.still_no"></span></label>
+            <label><input type="radio" name="still" value="not_sure"> <span data-i18n="text.still_not_sure"></span></label>
+          </div>
+        </fieldset>
+
+        <!-- Photos -->
+        <section class="block" aria-labelledby="photo-h">
+          <h2 id="photo-h"><span data-i18n="text.photos_title"></span> <span class="opt">(<span data-i18n="text.optional"></span>)</span></h2>
+          <p class="hint" id="photo-hint"></p>
+          <ul id="thumbs" class="thumbs"></ul>
+          <label class="btn secondary file-btn" id="photo-label">
+            <span data-i18n="text.photo_add"></span>
+            <input type="file" id="photo-input" accept="image/*" multiple class="visually-hidden">
+          </label>
+          <p id="photo-status" class="hint" aria-live="polite"></p>
+        </section>
+
+        <!-- Comments -->
+        <section class="block">
+          <h2><label for="comments" data-i18n="text.comments_title"></label> <span class="opt">(<span data-i18n="text.optional"></span>)</span></h2>
+          <p class="hint" id="comments-hint" data-i18n="text.comments_hint"></p>
+          <textarea id="comments" name="comments" class="input" rows="4" aria-describedby="comments-hint comments-count"></textarea>
+          <p id="comments-count" class="hint count" aria-live="polite"></p>
+        </section>
+
+        <div id="send-status" class="notice" role="status" aria-live="polite" hidden></div>
+        <button type="submit" id="send" class="btn primary big" data-i18n="text.send"></button>
+      </form>
+    </section>
+
+    <!-- ===== Confirmation ===== -->
+    <section id="done-view" class="done" hidden tabindex="-1" aria-labelledby="done-h">
+      <div class="tick" aria-hidden="true">✓</div>
+      <h1 id="done-h" data-i18n="text.confirmation"></h1>
+      <p><span data-i18n="text.confirmation_reference"></span> <strong id="done-ref"></strong></p>
+      <p class="hint" data-i18n="text.confirmation_followup"></p>
+      <button type="button" id="send-another" class="btn secondary" data-i18n="text.send_another"></button>
+    </section>
+
+    <!-- ===== NRW box (always visible) ===== -->
+    <aside class="nrw" id="nrw-box" hidden aria-labelledby="nrw-h">
+      <h2 id="nrw-h" data-i18n="text.nrw_title"></h2>
+      <p><span data-i18n="text.nrw_body"></span> <a id="nrw-tel" class="tel"></a></p>
+      <p><a id="nrw-link" rel="noopener" data-i18n="text.nrw_link"></a></p>
+      <p class="hint" data-i18n="text.nrw_not_sent"></p>
+    </aside>
+
+    <nav class="footer-links" id="footer-links" hidden>
+      <button type="button" id="open-template" class="link-button" data-i18n="text.offline_link"></button>
+      <span id="privacy"></span>
+    </nav>
+  </main>
+
+  <!-- ===== Offline template ===== -->
+  <dialog id="template-dialog" aria-labelledby="template-h">
+    <div class="dialog-head">
+      <h2 id="template-h" data-i18n="text.offline_title"></h2>
+      <button type="button" class="link-button" id="template-close" data-i18n="text.close"></button>
+    </div>
+    <p class="hint" data-i18n="text.offline_hint"></p>
+    <pre id="template-text" tabindex="0"></pre>
+    <button type="button" id="template-copy" class="btn primary" data-i18n="text.copy"></button>
+    <p id="template-status" class="hint" aria-live="polite"></p>
+  </dialog>
+
+  <footer class="attribution">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</footer>
+</body>
+</html>

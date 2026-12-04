@@ -16,7 +16,7 @@ Key to the "Basis" column:
 | T2 | Map | **Leaflet + OpenStreetMap standard tiles**, with Leaflet self-hosted at a pinned version. | Delegated. OSM tile policy (checked 3 Dec 2026, operations.osmfoundation.org/policies/tiles/) requires "visible licence attribution" and a valid Referer header. It forbids bulk download and "offline use", so the map is **not** offered offline. The offline template is text only, which fits. |
 | T3 | Code hosting | Repository on **GitHub**. | User |
 | T4 | Frontend hosting | **GitHub Pages** with a custom domain (e.g. `report.<domain>`). | User. GitHub Docs: "GitHub Pages is a static site hosting service that takes HTML, CSS, and JavaScript files…". It cannot run the Python backend. GitHub Docs also say "the visitor's IP address is logged and stored for security purposes". This belongs in the privacy notice. |
-| T5 | Backend hosting | **Still open.** It needs a Python host with permanent disk storage, in the UK or EU, on the same registered domain (e.g. `api.<domain>`). | User said "yes" to a same-domain set-up. The provider is not yet chosen. Needed by Milestone 6, not before. |
+| T5 | Backend hosting | **Still open.** It needs a Python host with permanent disk storage, in the UK or EU, on the same registered domain (e.g. `api.<domain>`). Options compared in `deployment-and-pilot-plan.md` (Render, Fly.io, PythonAnywhere). | User said "yes" to a same-domain set-up. 4 Dec 2026: user chose "not decided yet". |
 | T6 | Database | **SQLite** through SQLAlchemy. Switching to PostgreSQL later only means changing one setting (`DATABASE_URL`). | User ("no set database for now") + Delegated. *[Claude judgement]* |
 | T7 | Email | **SMTP**, configured only by environment variables, so it works with any provider (Achub y Tywi's own mailbox or a mail service). Development uses a local mail catcher (e.g. Mailpit), so test mail can never reach a real inbox. | Delegated. *[Claude judgement]* |
 | T8 | Photo location (GPS) data | **Not kept.** All photo metadata (EXIF) is removed: on the phone when the photo is shrunk, and again on the server. The report location is sent separately. | User (G2/G3). **This reverses the earlier team decision in prompt §6.1 ("do not remove photo location data").** |
@@ -42,7 +42,7 @@ Key to the "Basis" column:
 | 11 | Same-event rule | **Proposal:** reports within **1 km** and **24 hours** of each other (by event time) join the same group. Both are settings. Merging is **off** until approved. Reports are never deleted. | *[Claude judgement]* |
 | 12 | Blurring | **Not built.** Only logged-in admins can see photos, and photos are never put in exports. Revisit if reports are ever shown publicly. | Prompt §6.6 |
 | 13 | Coverage tab | Later. Unchanged. | Prompt §2 |
-| 14 | Domain, budget, deadline, maintainer | **Open.** | |
+| 14 | Domain, budget, deadline, maintainer | **Domain: to be bought** (user, 4 Dec 2026). Budget, deadline, maintainer: open. Email sending method: open ("not sure yet"); the pilot uses a test inbox. | User |
 | G7 | Closed-period editing | **Proposal:** admins can edit **both** the closed-period table and the exemptions table. | Matches `PUT /api/admin/closed-periods` in prompt §7 |
 | G8 | Admin status field | **New / Reviewed / Ignored**. | User |
 | G11 | Login options | **Proposal (option 1, below).** Each admin has their own username and password. Any admin can add or disable admins and reset their passwords in the admin area. The first admin is created once with a script. | User asked for "log in options". See the table below. |

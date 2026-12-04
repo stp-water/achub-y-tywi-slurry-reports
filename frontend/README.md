@@ -23,10 +23,9 @@ Open http://localhost:8080/ for the form and http://localhost:8080/admin/ for th
 
 ## Deploying (GitHub Pages)
 
-1. In `js/config.js`, set `API_BASE` to the backend address (e.g. `https://api.<domain>`).
-2. In the `Content-Security-Policy` line near the top of `index.html` and
-   `admin/index.html`, replace `http://localhost:8000` with the same address.
-3. Publish the `frontend/` folder with GitHub Pages on a custom domain such as
+1. Run `python3 set_api_address.py https://api.<domain>`. This sets the backend address in
+   `js/config.js` and in the security line of `index.html` and `admin/index.html`.
+2. Publish the `frontend/` folder with GitHub Pages on a custom domain such as
    `report.<domain>`. The frontend and backend must share the same main domain so
    the admin login cookie works.
 

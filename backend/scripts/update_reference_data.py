@@ -43,7 +43,7 @@ def fetch(url: str, timeout=300) -> bytes:
     if not url.startswith("https://"):
         raise ValueError("Only https:// downloads are allowed")
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:  # nosec B310 - scheme checked above
+    with urllib.request.urlopen(req, timeout=timeout) as r:  # nosec B310
         return r.read()
 
 
@@ -108,7 +108,9 @@ def main() -> int:
             if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", ident):
                 raise ValueError(f"Unexpected name in OS Open Rivers file: {ident!r}")
         rivers = []
-        sql = f'SELECT "{geom_col}", {f"{chr(34)}{name_col}{chr(34)}" if name_col else "NULL"}, "{id_col}" FROM "{table}"'  # nosec B608 - names validated above
+        name_expr = f'"{name_col}"' if name_col else "NULL"
+        # Names were checked just above, so building the query from them is safe.
+        sql = f'SELECT "{geom_col}", {name_expr}, "{id_col}" FROM "{table}"'  # nosec B608
         for blob, nm, rid in con.execute(sql):
             g = gpkg_geometry(blob)
             gx0, gy0, gx1, gy1 = g.bounds

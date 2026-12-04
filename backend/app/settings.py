@@ -72,6 +72,9 @@ class Settings:
     retention_enabled: bool = field(default_factory=lambda: _bool("RETENTION_ENABLED", False))
     retention_personal_days: int = field(default_factory=lambda: _int("RETENTION_PERSONAL_DAYS", 730))
     retention_weather_days: int = field(default_factory=lambda: _int("RETENTION_WEATHER_DAYS", 365))
+    # Backups (scripts/backup.py). How long to keep them must match the retention decision (Section 9 item 2).
+    backup_dir: Path = field(default_factory=lambda: Path(_str("BACKUP_DIR", str(BACKEND_DIR / "data" / "backups"))))
+    backup_keep_days: int = field(default_factory=lambda: _int("BACKUP_KEEP_DAYS", 14))
 
     # Limits
     max_photos: int = field(default_factory=lambda: _int("MAX_PHOTOS", 3))

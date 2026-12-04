@@ -9,3 +9,4 @@ node_modules/
 frontend/screenshots/
 docs/*.zip
 docs/*.bundle
+backend/data/backups/

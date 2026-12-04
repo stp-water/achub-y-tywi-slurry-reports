@@ -1,0 +1,11 @@
+PASS  [Pixel 7, real default limit 5 per 10 min] 6th report from one connection is refused with a readable message
+
+Measurements:
+  Message shown: "Too many attempts. Please wait a few minutes and try again." (Retry-After 600 s)
+
+Addresses the browser asked for:
+  localhost:8080: contacted
+  localhost:8000: contacted
+  tile.openstreetmap.org: redirected to this computer (never left it)
+
+1 passed, 0 failed

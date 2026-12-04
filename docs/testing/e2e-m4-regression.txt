@@ -1,0 +1,15 @@
+PASS  [Pixel 7] form loads with all text from the translation file, GPS pin placed
+PASS  [Pixel 7] full report with photo, earlier time and spreading-site pin is received
+PASS  [Pixel 7] location refused: must drop a pin; then sends with source "pin"
+PASS  [Pixel 7] no signal: report kept on the phone, restored after reload, sent once on retry
+PASS  [Pixel 7] offline template opens and copies
+PASS  [iPhone 13] form loads with all text from the translation file, GPS pin placed
+PASS  [iPhone 13] full report with photo, earlier time and spreading-site pin is received
+PASS  [iPhone 13] location refused: must drop a pin; then sends with source "pin"
+PASS  [iPhone 13] no signal: report kept on the phone, restored after reload, sent once on retry
+PASS  [iPhone 13] offline template opens and copies
+PASS  [Desktop] admin: log in, list, open report with photo, change status, summary, settings, export
+PASS  [Accessibility] axe WCAG 2.2 AA checks: form, error state, confirmation, template, admin pages
+PASS  [Security] page security policy blocks injected scripts
+
+13 passed, 0 failed

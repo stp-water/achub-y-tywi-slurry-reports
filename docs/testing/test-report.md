@@ -1,6 +1,6 @@
 # Milestone 5 test report: Achub y Tywi slurry-reporting webpage
 
-Date: 3 December 2026. Tested on a cloud test computer, not on real phones.
+Date: 3 December 2026 (corrected 7 December 2026, see section 6). Tested on a cloud test computer, not on real phones.
 
 **Evidence labels used below**
 - **[Measured]**: a result from a test run on this computer. The raw output is saved in this folder.
@@ -107,7 +107,9 @@ With the real default setting (5 reports per 10 minutes from one connection), th
 ## 6. Confirmation: no test data reached NRW or real inboxes [Measured]
 - **Email:** all 57 test-report emails went to `test-inbox@example.org` and were caught by a mail catcher on this computer. `example.org` is reserved for examples and cannot be a real inbox [Source: IETF RFC 2606]. Outside production settings, the backend refuses any mail server that is not on this computer (automated test).
 - **NRW:** no NRW API key is set and the NRW features are off. The API log shows **0** outgoing web requests. An automated test checks the default settings never call NRW.
-- **Browser:** the only addresses contacted were `localhost:8080` (form) and `localhost:8000` (API). The OpenStreetMap tile address was pointed back at this computer, so OSM's servers received no test traffic.
+- **Browser:** the only addresses contacted were `localhost:8080` (form) and `localhost:8000` (API). Map tile requests to OpenStreetMap were blocked inside the test browser and never left this computer (re-run on 7 Dec 2026, see the correction below).
+
+> **Correction (7 December 2026).** The first version of this report (3 Dec) said OpenStreetMap's servers "received no test traffic". That was wrong for the Milestone 5 browser tests. The method used then (pointing the tile address at this computer) was bypassed by the test computer's network proxy, so map tile images *were* downloaded from OpenStreetMap during those runs. Tile requests only ask for map pictures of the Llandeilo area; **no report data was sent to OpenStreetMap**. The Milestone 4 tests were not affected, because they used a different method that works. The Milestone 5 tests now give the browser a non-existent proxy for every outside address, so nothing outside this computer can be fetched. Both Milestone 5 runs were repeated this way: 12 passed, 0 failed, same timings, and the audit shows `tile.openstreetmap.org: blocked`. [Measured]
 - Nothing was sent to the "Report an incident" NRW web form or the hotline. The tests only check that the link and number are shown.
 
 ## 7. Open items before launch (unchanged; not decided here)

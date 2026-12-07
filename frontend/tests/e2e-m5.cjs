@@ -7,9 +7,11 @@
 //   node tests/e2e-m5.cjs spam <out-dir>     (API must run with the real default limit REPORT_RATE_LIMIT=5/600)
 //
 // Needs the API on :8000 (test settings, local mail catcher) and the frontend on :8080.
-// The OSM tile address is pointed at this computer inside the browser, so OpenStreetMap is
-// never contacted. (Intercepting requests with Playwright instead would switch off the browser
-// cache, which would make the repeat-visit timing wrong.)
+// The browser is given a proxy that does not exist for every address except this computer,
+// so map tiles (and anything else outside) cannot be fetched and OpenStreetMap is never
+// contacted. (Intercepting requests with Playwright instead would switch off the browser
+// cache and make the repeat-visit timing wrong. An earlier version pointed the tile address
+// at this computer, but a network proxy on the test machine bypassed that.)
 // Serve the frontend with GitHub-Pages-like caching and compression for realistic timings.
 const { chromium, devices } = require("playwright");
 const fs = require("fs");
@@ -33,11 +35,11 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
 
 async function newContext(browser, device, extra = {}) {
   const ctx = await browser.newContext({ ...devices[device], locale: "en-GB", timezoneId: "Europe/London", ...extra });
-  ctx.on("request", (req) => {
+  // A host counts as "contacted" only if a request to it actually completed.
+  ctx.on("requestfinished", (req) => { const host = new URL(req.url()).host; if (host) hostsSeen.set(host, "contacted"); });
+  ctx.on("requestfailed", (req) => {
     const host = new URL(req.url()).host;
-    if (!host) return;
-    const redirected = host === "tile.openstreetmap.org";
-    if (!hostsSeen.has(host)) hostsSeen.set(host, redirected ? "redirected to this computer (never left it)" : "contacted");
+    if (host && hostsSeen.get(host) !== "contacted") hostsSeen.set(host, "blocked (never left this computer)");
   });
   return ctx;
 }
@@ -319,7 +321,7 @@ async function spam(browser, [OUT]) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ args: ["--host-resolver-rules=MAP tile.openstreetmap.org 127.0.0.1"] });
+  const browser = await chromium.launch({ proxy: { server: "http://127.0.0.1:9", bypass: "localhost,127.0.0.1" } });
   if (MODE === "main") await main(browser, process.argv.slice(3));
   else if (MODE === "spam") await spam(browser, process.argv.slice(3));
   else { console.error("mode must be 'main' or 'spam'"); process.exit(2); }

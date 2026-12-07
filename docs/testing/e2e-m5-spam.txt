@@ -6,6 +6,6 @@ Measurements:
 Addresses the browser asked for:
   localhost:8080: contacted
   localhost:8000: contacted
-  tile.openstreetmap.org: redirected to this computer (never left it)
+  tile.openstreetmap.org: blocked (never left this computer)
 
 1 passed, 0 failed

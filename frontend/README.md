@@ -59,3 +59,10 @@ caching. Results are in `../docs/testing/test-report.md`.
 
 The iPhone run uses Chromium with iPhone screen settings. It is **not** real Safari,
 so testing on real phones is still needed (Milestone 5).
+
+## Clickable preview (not the real site)
+
+`preview/` builds a copy of the frontend that runs with a pretend server inside the browser
+(`preview/mock-server.js`), so the form and admin pages can be tried without a backend.
+Nothing is sent anywhere. Build it with `python3 preview/build_preview.py <seed.js> <out-folder>`,
+where `seed.js` holds sample reports made with the real backend. The real website never loads these files.

@@ -10,7 +10,7 @@
   const KEY = "ayt-preview-state-v1";
   const SESSION_KEY = "ayt-preview-session-v1";
   const SEED = window.__AYT_PREVIEW_SEED;
-  const cfg = SEED.config;
+  let cfg = SEED.config;  // switched to SEED.config_cy for requests made in Welsh (?lang=cy)
   const realFetch = window.fetch.bind(window);
 
   // ---------- storage (works without it, but then nothing is shared between pages) ----------
@@ -226,6 +226,7 @@
   async function handle(url, init) {
     const method = (init.method || "GET").toUpperCase(), path = url.pathname, q = url.searchParams;
     await new Promise((r) => setTimeout(r, 300)); // feels like a real server
+    cfg = (q.get("lang") === "cy" && SEED.config_cy) || SEED.config;
     if (path === "/api/health") return json(200, { ok: true });
     if (path === "/api/config/public") return json(200, cfg);
     if (path === "/api/reports" && method === "POST") return createReport(init);

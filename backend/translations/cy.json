@@ -1,0 +1,151 @@
+{
+  "_note": "Welsh wording for the public form. Every string starting with \"[CY] \" is a placeholder still to be translated: replace the whole string with the Welsh. Keep {name} parts unchanged. Keep each sign's \"code\" unchanged. \"lang_switch\" is the name of the OTHER language (already filled in). Check progress with: python -m scripts.welsh_text --check",
+  "text": {
+    "site_title": "[CY] Report slurry pollution",
+    "org_name": "Achub y Tywi",
+    "safety": "[CY] DRAFT: Your safety comes first. Stay on public paths and roads. Do not enter fields, water or farmyards, and do not approach or confront anyone. Take photos only from a safe place.",
+    "location_title": "[CY] Where is it?",
+    "location_required": "[CY] Required",
+    "location_using_gps": "[CY] Using your phone's location (about {accuracy} m accurate).",
+    "location_denied": "[CY] Drop a pin on the map to show where.",
+    "location_move_pin": "[CY] Move the pin / mark where spreading is",
+    "when_title": "[CY] When did you see it?",
+    "when_now": "[CY] Just now",
+    "when_earlier": "[CY] Earlier: pick time",
+    "track_a_title": "[CY] Slurry in the water",
+    "track_b_title": "[CY] Spreading concerns",
+    "track_b_subtitle": "[CY] Possible breaches, for NRW to assess",
+    "tick_all": "[CY] Tick all that apply",
+    "not_slurry_title": "[CY] Not sure if it's slurry?",
+    "not_slurry_help": "[CY] Natural foam is usually lower to the water, with a brown tone and no smell. Detergent foam is bright white with a fragrant smell. Sewage fungus is grey and often coats plants. If you are unsure, still always report it!",
+    "still_title": "[CY] Is it still happening?",
+    "still_yes": "[CY] Yes",
+    "still_no": "[CY] No",
+    "still_not_sure": "[CY] Not sure",
+    "photos_title": "[CY] Photos",
+    "photos_hint": "[CY] Recommended, up to {max}. Opens your camera or gallery. Photos are made smaller before sending.",
+    "comments_title": "[CY] Anything else?",
+    "comments_hint": "[CY] Describe what you saw. Please do not name people or farms.",
+    "send": "[CY] Send report",
+    "sending": "[CY] Sending…",
+    "send_failed": "[CY] Not sent: weak or no signal. Your report is saved on this phone. Nothing is lost.",
+    "try_again": "[CY] Try again",
+    "nrw_title": "[CY] Also tell NRW?",
+    "nrw_body": "[CY] Natural Resources Wales (NRW) incident hotline, 24 hours:",
+    "nrw_link": "[CY] Report an incident online",
+    "nrw_not_sent": "[CY] This site does not send your report to NRW.",
+    "offline_link": "[CY] No signal? Copy the offline template",
+    "offline_title": "[CY] Offline template",
+    "offline_hint": "[CY] Copy this into your phone's notes. Fill it in, then send a report when you have signal.",
+    "offline_template": "[CY] SLURRY REPORT (Achub y Tywi)\nDate and time seen:\nWhere (place, road, nearest bridge):\nWater: browner / foam / smell / from pipe or vehicle / run-off\nSpreading: near water / near spring or well / wet, flooded, snowy or frozen ground / sprayed high / steep slope or bad weather / winter closed period / same field again within 3 weeks\nStill happening? yes / no / not sure\nPhotos taken? yes / no\nNotes (please don't name people or farms):",
+    "copy": "[CY] Copy text",
+    "copied": "[CY] Copied",
+    "privacy_link": "[CY] Privacy notice",
+    "privacy_coming_soon": "[CY] Privacy notice (coming soon)",
+    "confirmation": "[CY] Thank you. Your report has been received.",
+    "confirmation_reference": "[CY] Reference:",
+    "confirmation_followup": "[CY] Achub y Tywi will look at it. We don't give feedback on each report.",
+    "send_another": "[CY] Send another report",
+    "loading": "[CY] Loading…",
+    "location_waiting": "[CY] Finding your location…",
+    "location_use_mine": "[CY] Use my location",
+    "location_pin_set": "[CY] Pin placed on the map.",
+    "location_site_add": "[CY] Also mark where spreading is",
+    "location_site_remove": "[CY] Remove spreading-site pin",
+    "location_site_hint": "[CY] Drag the orange pin to where the spreading is.",
+    "map_hint": "[CY] Tap the map or drag the pin to change the location.",
+    "map_label": "[CY] Map. Tap to place the pin, or move the map with the arrow keys and use the button below to place the pin at the centre.",
+    "when_time_label": "[CY] Date and time you saw it",
+    "photo_add": "[CY] Take or choose a photo",
+    "photo_remove": "[CY] Remove photo",
+    "photos_processing": "[CY] Preparing photo…",
+    "photos_limit": "[CY] You can add up to {max} photos.",
+    "comments_count": "[CY] {n} of {max} characters",
+    "draft_restored": "[CY] We found an unsent report on this phone and filled it back in.",
+    "draft_clear": "[CY] Start again",
+    "close": "[CY] Close",
+    "required": "[CY] required",
+    "optional": "[CY] optional",
+    "fix_errors": "[CY] Please fix the problem below and send again.",
+    "skip_to_form": "[CY] Skip to the report form",
+    "phone_label": "[CY] Phone",
+    "location_pin_centre": "[CY] Put pin at map centre",
+    "location_site_centre": "[CY] Put orange pin at map centre",
+    "lang_switch": "English"
+  },
+  "signs": {
+    "A": [
+      {
+        "code": "A1",
+        "label": "[CY] Water browner than normal"
+      },
+      {
+        "code": "A2",
+        "label": "[CY] Foam on the water"
+      },
+      {
+        "code": "A3",
+        "label": "[CY] Slurry smell"
+      },
+      {
+        "code": "A4",
+        "label": "[CY] Slurry coming straight from a pipe, store or vehicle into the water"
+      },
+      {
+        "code": "A5",
+        "label": "[CY] Run-off from a recently spread field into the water"
+      }
+    ],
+    "B": [
+      {
+        "code": "B1",
+        "label": "[CY] Spreading right up to a river, stream or ditch"
+      },
+      {
+        "code": "B2",
+        "label": "[CY] Spreading near a visible spring or well"
+      },
+      {
+        "code": "B3",
+        "label": "[CY] Spreading on waterlogged, flooded, snow-covered or frozen ground"
+      },
+      {
+        "code": "B4",
+        "label": "[CY] Slurry sprayed high into the air"
+      },
+      {
+        "code": "B5",
+        "label": "[CY] Spreading on a steep slope beside water, or in bad weather"
+      },
+      {
+        "code": "B6",
+        "label": "[CY] Spreading in the closed period (winter)"
+      },
+      {
+        "code": "B7",
+        "label": "[CY] Same field spread again within 3 weeks (end of closed period to end of February)"
+      }
+    ]
+  },
+  "errors": {
+    "VALIDATION_ERROR": "[CY] Something in the form is not right. Please check and try again.",
+    "LOCATION_REQUIRED": "[CY] Please add a location: allow location or drop a pin on the map.",
+    "PHOTO_TYPE_NOT_ALLOWED": "[CY] That file is not a photo we can accept. Please use a JPEG, PNG, WebP or HEIC photo.",
+    "TOO_MANY_PHOTOS": "[CY] Too many photos. Please send up to {max}.",
+    "PHOTO_TOO_LARGE": "[CY] A photo is too large. Please use a smaller photo.",
+    "REQUEST_TOO_LARGE": "[CY] The report is too large to send. Please remove a photo and try again.",
+    "RATE_LIMITED": "[CY] Too many attempts. Please wait a few minutes and try again.",
+    "NOT_LOGGED_IN": "[CY] Please log in.",
+    "LOGIN_FAILED": "[CY] Username or password not recognised.",
+    "CSRF_FAILED": "[CY] Your session has expired. Please refresh the page and try again.",
+    "ACCOUNT_DISABLED": "[CY] This account is disabled.",
+    "NOT_FOUND": "[CY] Not found.",
+    "SERVER_ERROR": "[CY] Something went wrong on our side. Please try again later.",
+    "LENGTH_REQUIRED": "[CY] Your browser sent the report in a way we cannot accept. Please try again, or use a different browser."
+  },
+  "attribution": {
+    "nrw": "[CY] Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved.",
+    "os": "[CY] Contains OS data © Crown copyright and database right.",
+    "osm": "[CY] © OpenStreetMap contributors"
+  }
+}

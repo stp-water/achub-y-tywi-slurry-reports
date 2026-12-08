@@ -21,6 +21,8 @@ This guide is for the people at Achub y Tywi who look after the reporting websit
 2. The report is saved and **emailed to Achub y Tywi**. The email includes the place, the river and catchment name, and whether it falls in a closed period for spreading.
 3. Achub y Tywi staff log in to the **admin area** to review reports, see a summary, and export them for maps (ArcGIS).
 
+The form can be used in **Welsh or English** (the Cymraeg / English button at the top). The admin area and the emails are in English.
+
 The website **does not send anything to Natural Resources Wales (NRW)**. The form tells people to report incidents to NRW themselves (hotline 0300 065 3000).
 
 ---

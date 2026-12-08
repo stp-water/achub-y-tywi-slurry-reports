@@ -60,6 +60,17 @@ Key to the "Basis" column:
 | E5 | Tier 2 (Achub y Tywi monitoring sites; temperature, wind and snow; phosphorus-sensitive SAC) | **Not now**, to keep things simple. The design leaves room to add them later. | User |
 | E6 | Admin summary page | **Yes.** Report counts by month, sign, sub-catchment and still-happening answer, over a date range, with CSV download. No maps, so it stays separate from the out-of-scope heat map and coverage tab. | User |
 
+### Welsh language (8 Dec 2026)
+
+The user confirmed a Welsh version is needed. The switch and placeholders are built (see `welsh-translation-guide.md`). Still open:
+
+| # | Decision | Options | Status |
+|---|---|---|---|
+| W1 | Default language for someone whose phone is not set to Welsh | (a) English (the current setting); (b) Welsh | **Open**, Achub y Tywi to decide |
+| W2 | What else is in Welsh | (a) the public form only (as built); (b) also the admin area; (c) also the emails and exports | **Open** |
+| W3 | Who translates | A professional translator, or a fluent volunteer plus a check | **Open**; cost to go in the funding request |
+| W4 | Is offering Welsh a legal duty for Achub y Tywi? | Check on the Welsh Language Commissioner's website | **Not verified by Claude** |
+
 ### Milestone 3 findings (3 Dec 2026)
 
 - **NRW API confirmed:** "Open Data - River level, Rainfall and Sea Data API" (`rivers-and-seas/v1`), with the endpoints `StationData/byLocation` and `StationData/historical`. A subscription key is required (a call without one returned 401). No key was supplied, so the code is tested against simulated responses only and switched off by default.

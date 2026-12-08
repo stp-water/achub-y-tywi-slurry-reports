@@ -57,6 +57,16 @@ keyboard-only use, 320 px screens, script injection, spam limit, and an audit of
 contacted). Serve the frontend with `python3 tests/serve_like_pages.py . 600` for realistic
 caching. Results are in `../docs/testing/test-report.md`.
 
+`tests/e2e-welsh.cjs` checks the Cymraeg / English switch: the form keeps what was filled in,
+reports are sent with `?lang=cy`, Welsh phones get Welsh, and the admin area stays English:
+
+```bash
+node tests/e2e-welsh.cjs path/to/axe.min.js ./screenshots
+```
+
+The language shown first is set by `DEFAULT_LANG` in `js/config.js` (see
+`../docs/welsh-translation-guide.md`).
+
 The iPhone run uses Chromium with iPhone screen settings. It is **not** real Safari,
 so testing on real phones is still needed (Milestone 5).
 

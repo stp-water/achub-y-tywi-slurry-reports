@@ -47,9 +47,9 @@ def create_app(settings: Settings | None = None, *, email_sender=None, nrw_clien
         length = request.headers.get("content-length")
         if length is None and "chunked" in request.headers.get("transfer-encoding", "").lower():
             # Browsers always state the size of a report; without it the size limit could be skipped.
-            return JSONResponse(error_body("LENGTH_REQUIRED"), status_code=411)
+            return JSONResponse(error_body("LENGTH_REQUIRED", None, request.query_params.get("lang")), status_code=411)
         if length and length.isdigit() and int(length) > s.max_request_mb * 1024 * 1024:
-            return JSONResponse(error_body("REQUEST_TOO_LARGE"), status_code=413)
+            return JSONResponse(error_body("REQUEST_TOO_LARGE", None, request.query_params.get("lang")), status_code=413)
         response = await call_next(request)
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")

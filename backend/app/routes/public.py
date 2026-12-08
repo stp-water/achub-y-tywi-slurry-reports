@@ -9,7 +9,7 @@ from sqlalchemy import select
 
 from ..deps import client_ip, get_db
 from ..errors import ApiError
-from ..i18n import load
+from ..i18n import load, pick
 from ..models import Report
 from ..schemas import ReportIn
 from ..services import photos as photo_service
@@ -18,33 +18,37 @@ from ..timeutil import to_utc_naive, utcnow
 
 router = APIRouter(prefix="/api")
 
-NRW_URL = "https://naturalresources.wales/about-us/contact-us/report-an-incident/?lang=en"
+# NRW's own page in each language (both checked: the Welsh one is ?lang=cy).
+NRW_URLS = {"en": "https://naturalresources.wales/about-us/contact-us/report-an-incident/?lang=en",
+            "cy": "https://naturalresources.wales/about-us/contact-us/report-an-incident/?lang=cy"}
 NRW_HOTLINE = "0300 065 3000"
 
 
 @router.get("/config/public")
 def public_config(request: Request, lang: str = "en"):
     s = request.app.state.settings
+    lang = pick(lang)
     t = load(lang)
     return {
-        "lang": lang if lang in ("en",) else "en",
+        "lang": lang,
         "signs": t["signs"], "text": t["text"], "errors": t["errors"], "attribution": t["attribution"],
         "flags": t["flags"], "admin": t["admin"],  # admin page wording (not secret)
-        "nrw": {"url": NRW_URL, "hotline": NRW_HOTLINE, "hours": "24 hours"},
+        "nrw": {"url": NRW_URLS[lang], "hotline": NRW_HOTLINE, "hours": "24 hours"},
         "privacy_url": s.privacy_url or None,
         "limits": {"max_photos": s.max_photos, "max_photo_mb": s.max_photo_mb,
                    "photo_max_edge_px": s.photo_max_edge_px, "comments_max_chars": s.comments_max_chars},
     }
 
 
-def _confirmation(report: Report) -> dict:
-    return {"id": report.id, "reference": report.reference, "message": load("en")["text"]["confirmation"]}
+def _confirmation(report: Report, lang: str = "en") -> dict:
+    return {"id": report.id, "reference": report.reference, "message": load(lang)["text"]["confirmation"]}
 
 
 @router.post("/reports", status_code=201)
 def create_report(request: Request, background: BackgroundTasks, report: str = Form(...),
-                  photos: list[UploadFile] = File(default=[]), db=Depends(get_db)):
+                  photos: list[UploadFile] = File(default=[]), db=Depends(get_db), lang: str = "en"):
     s = request.app.state.settings
+    lang = pick(lang)
 
     wait = request.app.state.report_limiter.check(client_ip(request))
     if wait is not None:
@@ -74,7 +78,7 @@ def create_report(request: Request, background: BackgroundTasks, report: str = F
     # 2. Same submission sent again (e.g. after a dropped connection)? Return the first result.
     existing = db.scalar(select(Report).where(Report.client_submission_id == str(data.client_submission_id)))
     if existing is not None:
-        return JSONResponse(_confirmation(existing), status_code=200)
+        return JSONResponse(_confirmation(existing, lang), status_code=200)
 
     # 3. Photos
     photos = [p for p in photos if p.filename or p.size]
@@ -90,4 +94,4 @@ def create_report(request: Request, background: BackgroundTasks, report: str = F
     new = report_service.create(db, data, saved, s, request.app.state.place_lookup)
     background.add_task(report_service.enrich_and_notify, request.app.state.SessionLocal, new.id, s,
                         request.app.state.nrw_client, request.app.state.email_sender)
-    return _confirmation(new)
+    return _confirmation(new, lang)

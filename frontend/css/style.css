@@ -50,6 +50,8 @@ h2 { font-size: 19px; margin: 0 0 6px; }
 .topbar .org { font-weight: 800; font-size: 18px; }
 .topbar .title { font-size: 16px; }
 .topbar a, .topbar button { color: var(--go-ink); }
+.lang-switch { margin-left: auto; background: none; border: 1px solid var(--go-ink); border-radius: 6px; font: inherit; font-size: 16px; min-height: 44px; padding: 0 12px; cursor: pointer; }
+.lang-switch[hidden] { display: none; }
 
 .boot { color: var(--mute); }
 .safety { background: var(--warn-bg); border-left: 5px solid var(--warn); padding: 10px 12px; border-radius: 6px; margin: 4px 0 14px; font-size: 16px; }

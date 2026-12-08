@@ -62,10 +62,11 @@ reporter shares one limit. (uvicorn documentation, `--forwarded-allow-ips`.)
 
 ## Tests
 
-`.venv/bin/python -m pytest -q` runs 102 tests. Milestone 5 results: `../docs/testing/test-report.md`.
+`.venv/bin/python -m pytest -q` runs 104 tests. Milestone 5 results: `../docs/testing/test-report.md`.
 
 ## Welsh
 
-`translations/cy.json` holds the Welsh wording for the public form (placeholders until translated).
+`translations/cy.json` holds the Welsh wording for the public form: everyday lines drafted by Claude
+(listed in `_to_check` until a Welsh speaker checks them) and `[CY] ...` placeholders still to translate.
 Check progress with `python -m scripts.welsh_text --check`; after changing English wording, run
 `python -m scripts.welsh_text` to add new placeholders. See `../docs/welsh-translation-guide.md`.

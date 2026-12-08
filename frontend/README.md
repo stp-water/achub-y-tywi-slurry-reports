@@ -58,7 +58,7 @@ contacted). Serve the frontend with `python3 tests/serve_like_pages.py . 600` fo
 caching. Results are in `../docs/testing/test-report.md`.
 
 `tests/e2e-welsh.cjs` checks the Cymraeg / English switch: the form keeps what was filled in,
-reports are sent with `?lang=cy`, Welsh phones get Welsh, and the admin area stays English:
+reports are sent with `?lang=cy`, the site always opens in English, and the admin area stays English:
 
 ```bash
 node tests/e2e-welsh.cjs path/to/axe.min.js ./screenshots

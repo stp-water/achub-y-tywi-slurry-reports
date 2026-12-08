@@ -7,6 +7,6 @@ export const API_BASE = "http://localhost:8000";
 export const MAP_CENTRE = [51.92, -4.05];
 export const MAP_ZOOM = 10;
 
-// Language shown to someone who has not chosen one: "en" (English) or "cy" (Welsh).
-// Phones set to Welsh get Welsh either way. A choice made with the switch button is remembered.
+// The site opens in English. People can choose Welsh with the Cymraeg button; that
+// choice is remembered on their phone. (Achub y Tywi decision, 8 Dec 2026.)
 export const DEFAULT_LANG = "en";

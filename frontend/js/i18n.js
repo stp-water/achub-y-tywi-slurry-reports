@@ -8,15 +8,13 @@ const LANG_KEY = "ayt-lang";
 let config = null;
 let lang = null;
 
-// The language to show: the person's own choice, else Welsh if their phone is set to
-// Welsh, else DEFAULT_LANG (set in config.js).
+// The language to show: English, unless this person has chosen Welsh with the
+// Cymraeg button on this phone before. (DEFAULT_LANG in config.js is "en".)
 export function getLang() {
   if (lang) return lang;
   let saved = null;
   try { saved = localStorage.getItem(LANG_KEY); } catch { /* storage blocked */ }
   if (LANGS.includes(saved)) return saved;
-  const phone = (navigator.languages || [navigator.language || ""]).map((l) => String(l).toLowerCase());
-  if (phone.some((l) => l === "cy" || l.startsWith("cy-"))) return "cy";
   return LANGS.includes(DEFAULT_LANG) ? DEFAULT_LANG : "en";
 }
 

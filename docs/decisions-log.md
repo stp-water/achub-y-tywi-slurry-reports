@@ -62,14 +62,14 @@ Key to the "Basis" column:
 
 ### Welsh language (8 Dec 2026)
 
-The user confirmed a Welsh version is needed. The switch and placeholders are built (see `welsh-translation-guide.md`). Still open:
+The user confirmed a Welsh version is wanted: Llandeilo, the nearby town, is mostly Welsh-speaking. Built: the switch, 80 lines drafted by Claude (78 in cy.json, 2 in form.js) to be checked, and 20 placeholders (see `welsh-translation-guide.md`).
 
 | # | Decision | Options | Status |
 |---|---|---|---|
-| W1 | Default language for someone whose phone is not set to Welsh | (a) English (the current setting); (b) Welsh | **Open**, Achub y Tywi to decide |
+| W1 | Language the site opens in | (a) English; (b) Welsh; (c) follow the phone's language | **Decided: (a) English for everyone**, with a Cymraeg button; the choice is remembered on the phone. User, 8 Dec 2026 |
 | W2 | What else is in Welsh | (a) the public form only (as built); (b) also the admin area; (c) also the emails and exports | **Open** |
-| W3 | Who translates | A professional translator, or a fluent volunteer plus a check | **Open**; cost to go in the funding request |
-| W4 | Is offering Welsh a legal duty for Achub y Tywi? | Check on the Welsh Language Commissioner's website | **Not verified by Claude** |
+| W3 | Who translates | A professional translator, or a fluent volunteer plus a check | **Decided: a student volunteer** translates the 20 legal, safety and technical lines and checks Claude's drafts. User, 8 Dec 2026 |
+| W4 | Is offering Welsh a legal duty for Achub y Tywi? | | **No**, it is a nice-to-have (user, 8 Dec 2026). Not checked by Claude against an official source. |
 
 ### Milestone 3 findings (3 Dec 2026)
 

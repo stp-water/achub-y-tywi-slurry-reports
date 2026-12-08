@@ -27,10 +27,10 @@ function newId() {
 // ---------- start ----------
 
 // Shown before the wording arrives from the server, so it lives here.
-// TRANSLATE: the two Welsh lines below are placeholders.
+// TO CHECK: the two Welsh lines were drafted by Claude (an AI assistant) and need a Welsh speaker to check them.
 const BOOT_TEXT = {
   en: { loading: "Loading…", no_signal: "This page needs a signal to load the first time. Please try again when you have signal." },
-  cy: { loading: "[CY] Loading…", no_signal: "[CY] This page needs a signal to load the first time. Please try again when you have signal." },
+  cy: { loading: "Yn llwytho…", no_signal: "Mae angen signal ar y dudalen hon i lwytho'r tro cyntaf. Rhowch gynnig arall arni pan fydd gennych signal." },
 };
 
 async function start() {

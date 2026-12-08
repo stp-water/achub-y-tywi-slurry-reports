@@ -1,5 +1,6 @@
-"""Welsh language support. The Welsh wording is still placeholders ("[CY] ..."),
-so these tests check the plumbing, not the translation."""
+"""Welsh language support. Everyday wording was drafted by Claude (listed in "_to_check");
+legal, safety and technical lines are still placeholders ("[CY] ..."). These tests check
+the plumbing, not the quality of the Welsh."""
 import json
 
 from app.i18n import load
@@ -39,7 +40,7 @@ def test_translated_text_must_keep_placeholders():
 def test_welsh_config(client):
     body = client.get("/api/config/public?lang=cy").json()
     assert body["lang"] == "cy"
-    assert body["text"]["site_title"].startswith("[CY] ")
+    assert body["text"]["site_title"] == CY["text"]["site_title"] != EN["text"]["site_title"]
     assert body["signs"]["A"][0]["code"] == "A1"
     assert body["nrw"]["url"].endswith("?lang=cy") and body["nrw"]["hotline"] == "0300 065 3000"
     # Admin wording is not in cy.json, so it falls back to English
@@ -70,3 +71,18 @@ def test_staff_email_stays_in_english(client, email):
 def test_unknown_language_on_report_falls_back_to_english(client, email):
     r = post(client, lang="xx")
     assert r.status_code == 201 and r.json()["message"] == EN["text"]["confirmation"]
+
+
+def test_lines_to_check_are_listed_and_real():
+    names = welsh_text.to_check(CY)
+    assert names, "drafted lines should be listed for a Welsh speaker to check"
+    values = dict(welsh_text._strings({s: CY[s] for s in welsh_text.PUBLIC_SECTIONS}))
+    assert all(n in values and not values[n].startswith(welsh_text.PLACEHOLDER) for n in names)
+
+
+def test_rebuilding_keeps_translations_and_the_check_list():
+    cy = json.loads(json.dumps(CY))
+    cy["text"]["send"] = "Anfon"
+    rebuilt = welsh_text.build(EN, cy)
+    assert rebuilt["text"]["send"] == "Anfon"
+    assert rebuilt["_to_check"] == CY["_to_check"]

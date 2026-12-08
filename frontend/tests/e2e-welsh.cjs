@@ -1,5 +1,5 @@
-// Welsh language browser tests (Chromium, Playwright). The Welsh wording is still
-// placeholders ("[CY] ..."), so these check the switch and its plumbing, not the Welsh.
+// Welsh language browser tests (Chromium, Playwright). These check the switch and its
+// plumbing, not the quality of the Welsh (drafted by Claude, to be checked by a Welsh speaker).
 //
 // Usage: node tests/e2e-welsh.cjs <axe.min.js> <out-dir>
 // Needs the API on :8000 (test settings, local mail catcher, admin "demo-admin") and the
@@ -49,7 +49,7 @@ async function main(browser, [AXE, OUT]) {
     await page.fill("#comments", "TEST DATA welsh switch");
     await page.locator("#lang-switch").click();
     await page.waitForFunction(() => document.documentElement.lang === "cy" && !document.querySelector("#form-view").hidden);
-    assert((await page.textContent(".topbar .title")).startsWith("[CY] "), "title not Welsh placeholder");
+    assert(await page.textContent(".topbar .title") === "Rhoi gwybod am lygredd slyri", "title not Welsh");
     assert(await page.textContent("#lang-switch") === "English", "switch does not say English");
     assert(await page.locator('input[name="signs"][value="A2"]').isChecked(), "ticked sign lost on switching");
     assert(await page.inputValue("#comments") === "TEST DATA welsh switch", "comment lost on switching");
@@ -64,7 +64,7 @@ async function main(browser, [AXE, OUT]) {
     assert(new URL(resp.url()).searchParams.get("lang") === "cy", "report not sent with lang=cy");
     assert(resp.status() === 201, "report not accepted: " + resp.status());
     await page.locator("#done-view").waitFor({ state: "visible" });
-    assert((await page.textContent("#done-view")).includes("[CY] "), "confirmation not Welsh");
+    assert((await page.textContent("#done-view")).includes("Diolch."), "confirmation not Welsh");
 
     await page.goto(WEB + "/?again");
     await ready(page);
@@ -75,23 +75,27 @@ async function main(browser, [AXE, OUT]) {
     await ctx.close();
   });
 
-  await test("Welsh phone: Welsh form on the first visit; error messages in Welsh", async () => {
+  await test("Welsh phone still opens in English; after choosing Welsh, error messages are Welsh", async () => {
     const ctx = await phone(browser, "cy-GB", { permissions: [] });  // location refused
     const page = await ctx.newPage();
     await page.goto(WEB + "/");
     await ready(page);
-    assert(await page.getAttribute("html", "lang") === "cy", "Welsh phone did not get Welsh");
+    assert(await page.getAttribute("html", "lang") === "en", "did not open in English");
+    await page.locator("#lang-switch").click();
+    await page.waitForFunction(() => document.documentElement.lang === "cy" && !document.querySelector("#form-view").hidden);
     await page.locator("#send").click();
     const msg = await page.locator("#form-error").textContent();
-    assert(msg.startsWith("[CY] "), "error not Welsh: " + msg);
+    assert(msg.startsWith("Ychwanegwch leoliad"), "error not Welsh: " + msg);
     await ctx.close();
   });
 
   await test("Welsh form: no accessibility violations (axe, WCAG 2.2 AA)", async () => {
-    const ctx = await phone(browser, "cy-GB", { bypassCSP: true });
+    const ctx = await phone(browser, "en-GB", { bypassCSP: true });
+    await ctx.addInitScript(() => localStorage.setItem("ayt-lang", "cy"));
     const page = await ctx.newPage();
     await page.goto(WEB + "/");
     await ready(page);
+    assert(await page.getAttribute("html", "lang") === "cy", "not in Welsh");
     await page.addScriptTag({ path: AXE });
     const res = await page.evaluate(() => axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }));
     assert(res.violations.length === 0, "violations: " + res.violations.map((v) => v.id).join(", "));
@@ -99,7 +103,8 @@ async function main(browser, [AXE, OUT]) {
   });
 
   await test("Admin area stays in English after choosing Welsh on the form", async () => {
-    const ctx = await phone(browser, "cy-GB");
+    const ctx = await phone(browser, "en-GB");
+    await ctx.addInitScript(() => localStorage.setItem("ayt-lang", "cy"));
     const page = await ctx.newPage();
     await page.goto(WEB + "/");
     await ready(page);
@@ -110,6 +115,7 @@ async function main(browser, [AXE, OUT]) {
     await page.getByRole("link", { name: "Reports" }).first().waitFor();
     assert(await page.getAttribute("html", "lang") === "en", "admin not English");
     assert(!(await page.textContent("body")).includes("[CY]"), "admin shows Welsh placeholders");
+    assert(!(await page.textContent("body")).includes("Mewngofnodwch"), "admin shows Welsh");
     await ctx.close();
   });
 }

@@ -124,7 +124,8 @@
     "skip_to_form": "Skip to the report form",
     "phone_label": "Phone",
     "location_pin_centre": "Put pin at map centre",
-    "location_site_centre": "Put orange pin at map centre"
+    "location_site_centre": "Put orange pin at map centre",
+    "lang_switch": "Cymraeg"
   },
   "errors": {
     "VALIDATION_ERROR": "Something in the form is not right. Please check and try again.",

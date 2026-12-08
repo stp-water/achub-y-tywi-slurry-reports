@@ -1,6 +1,6 @@
 // The public report form.
 import { api, ApiError, NetworkError } from "./api.js";
-import { loadConfig, getConfig, t, applyText } from "./i18n.js";
+import { loadConfig, getConfig, t, applyText, getLang, otherLang, setLang } from "./i18n.js";
 import { saveDraft, loadDraft, clearDraft } from "./draft.js";
 import { shrinkPhoto } from "./photos.js";
 import { createMap, addPin } from "./map.js";
@@ -26,7 +26,17 @@ function newId() {
 
 // ---------- start ----------
 
+// Shown before the wording arrives from the server, so it lives here.
+// TO CHECK: the two Welsh lines were drafted by Claude (an AI assistant) and need a Welsh speaker to check them.
+const BOOT_TEXT = {
+  en: { loading: "Loading…", no_signal: "This page needs a signal to load the first time. Please try again when you have signal." },
+  cy: { loading: "Yn llwytho…", no_signal: "Mae angen signal ar y dudalen hon i lwytho'r tro cyntaf. Rhowch gynnig arall arni pan fydd gennych signal." },
+};
+
 async function start() {
+  const boot = BOOT_TEXT[getLang()] || BOOT_TEXT.en;
+  $("boot").textContent = boot.loading;
+  $("boot-error").textContent = boot.no_signal;
   try {
     await loadConfig();
   } catch {
@@ -42,6 +52,7 @@ async function start() {
   setupNrw(cfg.nrw);
   setupPrivacy(cfg.privacy_url);
   setupTemplate();
+  setupLangSwitch();
   $("photo-hint").textContent = t("text.photos_hint", { max: limits.max_photos });
   $("comments").maxLength = limits.comments_max_chars;
 
@@ -80,6 +91,19 @@ function renderSigns(signs) {
       return label;
     }));
   }
+}
+
+// Cymraeg / English. Keeps what has been filled in, then reloads in the other language.
+function setupLangSwitch() {
+  const btn = $("lang-switch");
+  btn.lang = otherLang();
+  btn.hidden = false;
+  btn.addEventListener("click", async () => {
+    clearTimeout(saveTimer);
+    if (!$("form-view").hidden && !state.sending) await saveDraft(collectDraft());
+    setLang(otherLang());
+    location.reload();
+  });
 }
 
 function setupNrw(nrw) {
@@ -359,7 +383,7 @@ async function onSubmit(e) {
   state.photos.forEach((p, i) => form.append("photos", p.blob, `photo-${i + 1}.jpg`));
 
   try {
-    const res = await api("/api/reports", { method: "POST", form, timeoutMs: 120000 });
+    const res = await api(`/api/reports?lang=${getLang()}`, { method: "POST", form, timeoutMs: 120000 });
     await clearDraft();
     showDone(res);
   } catch (err) {

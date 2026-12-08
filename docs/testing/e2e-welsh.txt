@@ -1,0 +1,7 @@
+PASS  English phone: English form with a 'Cymraeg' button
+PASS  Switch to Welsh keeps what was filled in, sends in Welsh, and is remembered
+PASS  Welsh phone still opens in English; after choosing Welsh, error messages are Welsh
+PASS  Welsh form: no accessibility violations (axe, WCAG 2.2 AA)
+PASS  Admin area stays in English after choosing Welsh on the form
+
+5 passed, 0 failed

@@ -49,7 +49,7 @@ async function guarded(fn) {
 
 // ---------- start / routing ----------
 async function start() {
-  try { await loadConfig(); } catch { document.getElementById("boot").textContent = "Could not reach the server."; return; }
+  try { await loadConfig({ only: "en" }); } catch { document.getElementById("boot").textContent = "Could not reach the server."; return; }
   applyText();
   document.getElementById("boot").hidden = true;
   document.getElementById("logout").addEventListener("click", logout);

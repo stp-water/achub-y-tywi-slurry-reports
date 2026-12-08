@@ -23,10 +23,9 @@ Open http://localhost:8080/ for the form and http://localhost:8080/admin/ for th
 
 ## Deploying (GitHub Pages)
 
-1. In `js/config.js`, set `API_BASE` to the backend address (e.g. `https://api.<domain>`).
-2. In the `Content-Security-Policy` line near the top of `index.html` and
-   `admin/index.html`, replace `http://localhost:8000` with the same address.
-3. Publish the `frontend/` folder with GitHub Pages on a custom domain such as
+1. Run `python3 set_api_address.py https://api.<domain>`. This sets the backend address in
+   `js/config.js` and in the security line of `index.html` and `admin/index.html`.
+2. Publish the `frontend/` folder with GitHub Pages on a custom domain such as
    `report.<domain>`. The frontend and backend must share the same main domain so
    the admin login cookie works.
 
@@ -58,5 +57,22 @@ keyboard-only use, 320 px screens, script injection, spam limit, and an audit of
 contacted). Serve the frontend with `python3 tests/serve_like_pages.py . 600` for realistic
 caching. Results are in `../docs/testing/test-report.md`.
 
+`tests/e2e-welsh.cjs` checks the Cymraeg / English switch: the form keeps what was filled in,
+reports are sent with `?lang=cy`, the site always opens in English, and the admin area stays English:
+
+```bash
+node tests/e2e-welsh.cjs path/to/axe.min.js ./screenshots
+```
+
+The language shown first is set by `DEFAULT_LANG` in `js/config.js` (see
+`../docs/welsh-translation-guide.md`).
+
 The iPhone run uses Chromium with iPhone screen settings. It is **not** real Safari,
 so testing on real phones is still needed (Milestone 5).
+
+## Clickable preview (not the real site)
+
+`preview/` builds a copy of the frontend that runs with a pretend server inside the browser
+(`preview/mock-server.js`), so the form and admin pages can be tried without a backend.
+Nothing is sent anywhere. Build it with `python3 preview/build_preview.py <seed.js> <out-folder>`,
+where `seed.js` holds sample reports made with the real backend. The real website never loads these files.

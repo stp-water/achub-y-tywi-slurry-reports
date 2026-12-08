@@ -7,9 +7,11 @@
 //   node tests/e2e-m5.cjs spam <out-dir>     (API must run with the real default limit REPORT_RATE_LIMIT=5/600)
 //
 // Needs the API on :8000 (test settings, local mail catcher) and the frontend on :8080.
-// The OSM tile address is pointed at this computer inside the browser, so OpenStreetMap is
-// never contacted. (Intercepting requests with Playwright instead would switch off the browser
-// cache, which would make the repeat-visit timing wrong.)
+// The browser is given a proxy that does not exist for every address except this computer,
+// so map tiles (and anything else outside) cannot be fetched and OpenStreetMap is never
+// contacted. (Intercepting requests with Playwright instead would switch off the browser
+// cache and make the repeat-visit timing wrong. An earlier version pointed the tile address
+// at this computer, but a network proxy on the test machine bypassed that.)
 // Serve the frontend with GitHub-Pages-like caching and compression for realistic timings.
 const { chromium, devices } = require("playwright");
 const fs = require("fs");
@@ -18,6 +20,8 @@ const path = require("path");
 const MODE = process.argv[2];
 const WEB = "http://localhost:8080";
 const API = "http://localhost:8000";
+// The form adds ?lang=en or ?lang=cy when sending, so match the address with or without it.
+const REPORTS_URL = /\/api\/reports(\?.*)?$/;
 const LLANDEILO = { latitude: 51.8817, longitude: -3.9934, accuracy: 12 };
 // Chrome DevTools "Slow 3G" preset (devtools-frontend, front_end/core/sdk/NetworkManager.ts)
 const SLOW_3G = { offline: false, downloadThroughput: 500 * 1000 / 8 * 0.8, uploadThroughput: 500 * 1000 / 8 * 0.8, latency: 400 * 5 };
@@ -33,11 +37,11 @@ function assert(cond, msg) { if (!cond) throw new Error(msg); }
 
 async function newContext(browser, device, extra = {}) {
   const ctx = await browser.newContext({ ...devices[device], locale: "en-GB", timezoneId: "Europe/London", ...extra });
-  ctx.on("request", (req) => {
+  // A host counts as "contacted" only if a request to it actually completed.
+  ctx.on("requestfinished", (req) => { const host = new URL(req.url()).host; if (host) hostsSeen.set(host, "contacted"); });
+  ctx.on("requestfailed", (req) => {
     const host = new URL(req.url()).host;
-    if (!host) return;
-    const redirected = host === "tile.openstreetmap.org";
-    if (!hostsSeen.has(host)) hostsSeen.set(host, redirected ? "redirected to this computer (never left it)" : "contacted");
+    if (host && hostsSeen.get(host) !== "contacted") hostsSeen.set(host, "blocked (never left this computer)");
   });
   return ctx;
 }
@@ -51,7 +55,7 @@ async function adminLogin(request) {
 async function sendAndWait(page) {
   const t0 = Date.now();
   const [resp] = await Promise.all([
-    page.waitForResponse((r) => r.url().endsWith("/api/reports"), { timeout: 180000 }),
+    page.waitForResponse((r) => new URL(r.url()).pathname === "/api/reports", { timeout: 180000 }),
     page.getByRole("button", { name: "Send report" }).click(),
   ]);
   return { resp, ms: Date.now() - t0 };
@@ -84,7 +88,7 @@ async function main(browser, [PHOTO12, HEIC, PDF, AXE, OUT]) {
     measurements.push(["Shrinking a 2.6 MB, 12 MP photo on the phone", Date.now() - t0]);
     await page.locator("#comments").fill("TEST DATA slow 3G");
     let uploadBytes = 0; // read the upload on its way out (added after the timings above, which need the cache)
-    await page.route(`${API}/api/reports`, (r) => { uploadBytes = (r.request().postDataBuffer() || Buffer.alloc(0)).length; r.continue(); });
+    await page.route(REPORTS_URL, (r) => { uploadBytes = (r.request().postDataBuffer() || Buffer.alloc(0)).length; r.continue(); });
     const { resp, ms } = await sendAndWait(page);
     assert(resp.status() === 201, "status " + resp.status());
     await page.getByText("Thank you. Your report has been received.").waitFor();
@@ -103,7 +107,7 @@ async function main(browser, [PHOTO12, HEIC, PDF, AXE, OUT]) {
     await page.locator("#photo-input").setInputFiles(PHOTO12);
     await page.locator(".thumbs img").waitFor();
     let body = Buffer.alloc(0);
-    await page.route(`${API}/api/reports`, (r) => { body = r.request().postDataBuffer() || body; r.continue(); });
+    await page.route(REPORTS_URL, (r) => { body = r.request().postDataBuffer() || body; r.continue(); });
     const { resp } = await sendAndWait(page);
     assert(resp.status() === 201, "status " + resp.status());
     assert(body.length > 0, "upload body not captured");
@@ -153,12 +157,12 @@ async function main(browser, [PHOTO12, HEIC, PDF, AXE, OUT]) {
     await page.getByText("about 12 m accurate").waitFor();
     await page.getByText("Water browner than normal").click();
     await page.locator("#comments").fill("TEST DATA 503");
-    await ctx.route(`${API}/api/reports`, (r) => r.fulfill({ status: 503, body: "Service Unavailable" }), { times: 1 });
+    await ctx.route(REPORTS_URL, (r) => r.fulfill({ status: 503, body: "Service Unavailable" }), { times: 1 });
     await page.getByRole("button", { name: "Send report" }).click();
     await page.getByText("Not sent: weak or no signal.").waitFor();
     await page.screenshot({ path: path.join(OUT, "m5-server-error.png") });
     const [resp] = await Promise.all([
-      page.waitForResponse((r) => r.url().endsWith("/api/reports")),
+      page.waitForResponse((r) => new URL(r.url()).pathname === "/api/reports"),
       page.getByRole("button", { name: "Try again" }).click(),
     ]);
     assert(resp.status() === 201, "retry status " + resp.status());
@@ -173,7 +177,7 @@ async function main(browser, [PHOTO12, HEIC, PDF, AXE, OUT]) {
     await page.getByText("about 12 m accurate").waitFor();
     await page.locator("#comments").fill("TEST DATA double tap");
     let posts = 0;
-    page.on("request", (r) => { if (r.url().endsWith("/api/reports") && r.method() === "POST") posts++; });
+    page.on("request", (r) => { if (new URL(r.url()).pathname === "/api/reports" && r.method() === "POST") posts++; });
     await page.getByRole("button", { name: "Send report" }).dblclick();
     await page.getByText("Thank you. Your report has been received.").waitFor();
     await page.waitForTimeout(500);
@@ -215,7 +219,7 @@ async function main(browser, [PHOTO12, HEIC, PDF, AXE, OUT]) {
     assert(outline, "no visible focus indicator on a sign box");
     await page.locator("#send").focus();
     const [resp] = await Promise.all([
-      page.waitForResponse((r) => r.url().endsWith("/api/reports")),
+      page.waitForResponse((r) => new URL(r.url()).pathname === "/api/reports"),
       page.keyboard.press("Enter"),
     ]);
     assert(resp.status() === 201, "status " + resp.status());
@@ -319,7 +323,7 @@ async function spam(browser, [OUT]) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ args: ["--host-resolver-rules=MAP tile.openstreetmap.org 127.0.0.1"] });
+  const browser = await chromium.launch({ proxy: { server: "http://127.0.0.1:9", bypass: "localhost,127.0.0.1" } });
   if (MODE === "main") await main(browser, process.argv.slice(3));
   else if (MODE === "spam") await spam(browser, process.argv.slice(3));
   else { console.error("mode must be 'main' or 'spam'"); process.exit(2); }

@@ -40,7 +40,7 @@ achub-y-tywi/
 │   │                 place.py (grid ref, catchment, watercourse), merge.py,
 │   │                 email.py, export.py, summary.py, retention.py
 │   ├── data/reference/       # catchments.geojson, rivers.geojson (Tywi area)
-│   ├── translations/en.json  # all user-facing text (cy.json later)
+│   ├── translations/en.json  # all user-facing text; cy.json = Welsh (public form)
 │   ├── scripts/create_admin.py, run_retention.py, update_reference_data.py
 │   ├── tests/
 │   ├── requirements.txt, .env.example, README.md

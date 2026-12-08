@@ -1,0 +1,6 @@
+/* PREVIEW ONLY: the banner shown at the top of the preview copy. */
+.preview-banner { background: #fff4c2; color: #1d1a10; border-bottom: 2px solid #d9b400; padding: 10px 16px; font-size: 15px; line-height: 1.45; }
+.preview-banner strong { font-weight: 700; }
+.preview-banner a { color: #0f3d31; font-weight: 600; }
+.preview-banner p { margin: 0 auto; max-width: 1100px; }
+.preview-banner p + p { margin-top: 4px; }

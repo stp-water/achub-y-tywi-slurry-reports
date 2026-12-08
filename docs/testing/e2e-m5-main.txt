@@ -13,13 +13,13 @@ PASS  [Audit] the only addresses the browser contacted were this computer's test
 Measurements:
   Slow 3G: first visit, form ready to use (no cache): 9.4 s
   Slow 3G: repeat visit, form ready to use (saved copy on the phone): 2.1 s
-  Shrinking a 2.6 MB, 12 MP photo on the phone: 0.2 s
+  Shrinking a 2.6 MB, 12 MP photo on the phone: 0.3 s
   Slow 3G: sending the report with one photo: 4.0 s
   Upload size after shrinking (original 2.6 MB): 92 KB
 
 Addresses the browser asked for:
   localhost:8080: contacted
   localhost:8000: contacted
-  tile.openstreetmap.org: redirected to this computer (never left it)
+  tile.openstreetmap.org: blocked (never left this computer)
 
 11 passed, 0 failed

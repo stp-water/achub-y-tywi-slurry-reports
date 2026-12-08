@@ -9,6 +9,8 @@ const path = require("path");
 const [PHOTO, AXE, SHOTS] = process.argv.slice(2);
 const WEB = "http://localhost:8080";
 const API = "http://localhost:8000";
+// The form adds ?lang=en or ?lang=cy when sending, so match the address with or without it.
+const REPORTS_URL = /\/api\/reports(\?.*)?$/;
 const LLANDEILO = { latitude: 51.8817, longitude: -3.9934, accuracy: 12 };
 const BLANK_PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=", "base64");
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -96,7 +98,7 @@ async function runAxe(page, label) {
       await page.locator("#comments").fill(`TEST DATA from ${device}`);
       await page.screenshot({ path: path.join(SHOTS, `${tag}-2-form-filled.png`), fullPage: true });
       const [resp] = await Promise.all([
-        page.waitForResponse((r) => r.url().endsWith("/api/reports")),
+        page.waitForResponse((r) => new URL(r.url()).pathname === "/api/reports"),
         page.getByRole("button", { name: "Send report" }).click(),
       ]);
       assert(resp.status() === 201, "status " + resp.status());
@@ -135,7 +137,7 @@ async function runAxe(page, label) {
       await page.locator("#map").click({ position: { x: 120, y: 100 } });
       assert(await page.locator(".pin-main").count() === 1, "pin not placed by tap");
       const [resp] = await Promise.all([
-        page.waitForResponse((r) => r.url().endsWith("/api/reports")),
+        page.waitForResponse((r) => new URL(r.url()).pathname === "/api/reports"),
         page.getByRole("button", { name: "Send report" }).click(),
       ]);
       assert(resp.status() === 201, "status " + resp.status());
@@ -154,7 +156,7 @@ async function runAxe(page, label) {
       await page.locator("#photo-input").setInputFiles(PHOTO);
       await page.locator(".thumbs img").waitFor();
       await page.locator("#comments").fill("TEST DATA offline");
-      await ctx.route(`${API}/api/reports`, (r) => r.abort("internetdisconnected"));
+      await ctx.route(REPORTS_URL, (r) => r.abort("internetdisconnected"));
       await page.getByRole("button", { name: "Send report" }).click();
       await page.getByText("Not sent: weak or no signal.").waitFor();
       assert(await page.getByRole("button", { name: "Try again" }).isVisible(), "no Try again button");
@@ -166,9 +168,9 @@ async function runAxe(page, label) {
       assert(await page.locator("#comments").inputValue() === "TEST DATA offline", "comments not restored");
       assert(await page.locator(".thumbs img").count() === 1, "photo not restored");
       // first retry reaches the server but the answer is lost, second retry must not duplicate
-      await ctx.unroute(`${API}/api/reports`);
+      await ctx.unroute(REPORTS_URL);
       let firstId;
-      await ctx.route(`${API}/api/reports`, async (r) => {
+      await ctx.route(REPORTS_URL, async (r) => {
         const res = await r.fetch();
         firstId = (await res.json()).id;
         await r.abort("connectionreset");
@@ -176,7 +178,7 @@ async function runAxe(page, label) {
       await page.getByRole("button", { name: "Send report" }).click();
       await page.getByText("Not sent: weak or no signal.").waitFor();
       const [resp] = await Promise.all([
-        page.waitForResponse((r) => r.url().endsWith("/api/reports")),
+        page.waitForResponse((r) => new URL(r.url()).pathname === "/api/reports"),
         page.getByRole("button", { name: "Try again" }).click(),
       ]);
       assert(resp.status() === 200, "expected 200 (already received), got " + resp.status());
